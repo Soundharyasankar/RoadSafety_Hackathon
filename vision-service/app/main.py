@@ -2,10 +2,13 @@ import os
 from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
+from .detection.vehicle_detection import DetectionModelError, VehiclePedestrianDetector
 from .risk import classify_risk
+from .video_processing import VideoProcessingError, process_video
 
 app = FastAPI(title="ROADGUARD Vision Service", version="1.0.0")
 upload_directory = Path(os.getenv("UPLOAD_DIRECTORY", "./uploads"))
+detector: VehiclePedestrianDetector | None = None
 
 class RiskRequest(BaseModel):
     distance_meters: float = Field(ge=0)
@@ -26,4 +29,16 @@ async def analyze(video: UploadFile = File(...)):
     upload_directory.mkdir(parents=True, exist_ok=True)
     destination = upload_directory / Path(video.filename).name
     destination.write_bytes(await video.read())
-    return {"status": "accepted", "filename": destination.name, "source": "video-derived", "detections": []}
+    global detector
+    try:
+        if detector is None:
+            detector = VehiclePedestrianDetector(
+                model_path=os.getenv("MODEL_PATH") or None,
+                confidence=float(os.getenv("DETECTION_CONFIDENCE", "0.35")),
+            )
+        result = process_video(destination, detector)
+    except DetectionModelError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (ValueError, VideoProcessingError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return {"status": "processed", "filename": destination.name, **result}
