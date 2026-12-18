@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+  backend:
+    build: ./backend
+    environment:
+      PORT: 4000
+      MONGODB_URI: mongodb://mongodb:27017/roadguard
+      JWT_SECRET: change-me
+      VISION_SERVICE_URL: http://vision-service:8000
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongodb
+  vision-service:
+    build: ./vision-service
+    environment:
+      MODEL_PATH: ""
+      UPLOAD_DIRECTORY: /tmp/roadguard-uploads
+    ports:
+      - "8000:8000"
+volumes:
+  mongo-data:

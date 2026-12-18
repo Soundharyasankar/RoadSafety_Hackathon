@@ -1,0 +1,1 @@
+{"name":"roadguard-backend","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node src/server.js","dev":"node --watch src/server.js","test":"node --test","lint":"eslint src tests"},"dependencies":{"cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","mongoose":"^9.13.6","pino-http":"^10.3.0"},"devDependencies":{"eslint":"^9.17.0"}}
