@@ -24,6 +24,7 @@ from app.hotspot_analytics import HotspotAnalyzer, HotspotConfig
 from app.movement_analysis import TrajectoryAnalyzer
 from app.near_miss_detection import NearMissConfig, NearMissEventDetector
 from app.video_processing import VideoProcessingError, process_video
+from app.warning_system import WarningAlert, WarningConfig, WarningManager
 
 
 def parse_args() -> argparse.Namespace:
@@ -67,6 +68,18 @@ def parse_args() -> argparse.Namespace:
         default=4,
         help="Candidate events needed for HIGH hotspot severity",
     )
+    parser.add_argument(
+        "--alert-resolution-timeout",
+        type=float,
+        default=0.5,
+        help="Seconds without a qualifying interaction before an alert resolves",
+    )
+    parser.add_argument(
+        "--alert-cooldown",
+        type=float,
+        default=0.5,
+        help="Seconds after resolution during which a repeated alert is suppressed",
+    )
     return parser.parse_args()
 
 
@@ -88,6 +101,7 @@ def draw_detections(
     movements: list[dict[str, Any]],
     analyzer: TrajectoryAnalyzer,
     hotspot_summary: dict[str, Any] | None = None,
+    active_alerts: list[WarningAlert] | None = None,
 ) -> Any:
     if hotspot_summary is not None:
         severity_colors = {
@@ -112,6 +126,41 @@ def draw_detections(
                 color,
                 2,
             )
+    for index, alert in enumerate(active_alerts or []):
+        color = (0, 0, 255) if alert.risk_level == "HIGH" else (0, 165, 255)
+        if alert.pedestrian_position and alert.vehicle_position:
+            midpoint = (
+                int(
+                    (
+                        alert.pedestrian_position["x"]
+                        + alert.vehicle_position["x"]
+                    )
+                    / 2
+                ),
+                int(
+                    (
+                        alert.pedestrian_position["y"]
+                        + alert.vehicle_position["y"]
+                    )
+                    / 2
+                ),
+            )
+        else:
+            midpoint = (20, 60 + index * 32)
+        cv2.circle(frame, midpoint, 14, color, 3)
+        text = (
+            f"{alert.risk_level} P{alert.pedestrian_track_id}/"
+            f"V{alert.vehicle_track_id}: {alert.alert_message}"
+        )
+        cv2.putText(
+            frame,
+            text,
+            (20, min(frame.shape[0] - 12, 30 + index * 32)),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.5,
+            color,
+            2,
+        )
     movement_by_track = {
         (movement["class_name"], movement["track_id"]): movement
         for movement in movements
@@ -197,6 +246,14 @@ def main() -> int:
     except ValueError as error:
         print(f"ERROR: invalid hotspot configuration: {error}", file=sys.stderr)
         return 2
+    try:
+        warning_config = WarningConfig(
+            resolution_timeout_seconds=args.alert_resolution_timeout,
+            cooldown_seconds=args.alert_cooldown,
+        )
+    except ValueError as error:
+        print(f"ERROR: invalid warning configuration: {error}", file=sys.stderr)
+        return 2
 
     capture = cv2.VideoCapture(str(args.video))
     if not capture.isOpened():
@@ -253,8 +310,11 @@ def main() -> int:
         )
         near_miss_detector = NearMissEventDetector(near_miss_config)
         hotspot_analyzer = HotspotAnalyzer(width, height, hotspot_config)
+        warning_manager = WarningManager(warning_config)
+        last_frame_timestamp: float | None = None
 
         def annotate(frame_index: int, frame: Any, detections: list[dict[str, Any]]) -> None:
+            nonlocal last_frame_timestamp
             for detection in detections:
                 box = detection["bounding_box"]
                 if not (
@@ -269,7 +329,19 @@ def main() -> int:
             movement_by_frame[frame_index] = movements
             interactions = analyze_frame(movements, risk_thresholds)
             interaction_by_frame[frame_index] = interactions
+            frame_timestamp = frame_index / fps
+            last_frame_timestamp = frame_timestamp
+            warning_manager.advance_time(frame_timestamp)
             for interaction in interactions:
+                warning_update = warning_manager.process_interaction(interaction)
+                if warning_update.action in {"created", "updated"}:
+                    print(
+                        f"Warning {warning_update.action} "
+                        f"alert={warning_update.alert.alert_id} "
+                        f"risk={warning_update.alert.risk_level} "
+                        f"pair=P{warning_update.alert.pedestrian_track_id}/"
+                        f"V{warning_update.alert.vehicle_track_id}"
+                    )
                 update = near_miss_detector.process_interaction(interaction)
                 if update.action == "created":
                     print(
@@ -303,6 +375,7 @@ def main() -> int:
                     movements,
                     trajectory_analyzer,
                     hotspot_snapshot,
+                    warning_manager.get_active_alerts(),
                 )
             )
 
@@ -427,6 +500,14 @@ def main() -> int:
             f"pedestrians={zone['pedestrian_track_count']} "
             f"vehicles={zone['vehicle_track_count']}"
         )
+    warning_manager.finalize(last_frame_timestamp)
+    warning_summary = warning_manager.summary()
+    print(
+        f"Warning summary: total={warning_summary['total_alerts']} "
+        f"active={warning_summary['active_alerts']} "
+        f"resolved={warning_summary['resolved_alerts']} "
+        f"by_risk={warning_summary['alerts_by_risk_level']}"
+    )
     for frame in result["frames"]:
         for detection in frame["detections"]:
             print(

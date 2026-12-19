@@ -144,7 +144,7 @@ detector and accepts an optional gap tolerance:
 These are image-space near-miss **candidate events**, not confirmed real-world
 near misses. The system has no camera calibration, physical distance model,
 real-world speed, physically calibrated collision probability, database
-persistence, warning notification, or Stage 5 hotspot analytics.
+persistence, external warning notification, or geographic hotspot analytics.
 
 ## Stage 5 camera-based hotspot analytics
 
@@ -206,3 +206,68 @@ lighting, detection quality, tracking stability, image-space movement
 estimation, Stage 3 risk heuristics, and Stage 4 event grouping. Geographic
 hotspot analysis requires GPS data or camera calibration and is outside this
 stage.
+
+## Stage 6 real-time warning and alert system
+
+`app/warning_system.py` consumes Stage 3 interaction records after risk
+analysis. It does not calculate another risk score and does not change Stage 3
+thresholds or Stage 4 candidate-event eligibility. The complete pipeline is:
+
+```text
+YOLO -> ByteTrack -> movement -> interaction risk -> near-miss events
+-> camera hotspots -> in-memory warnings
+```
+
+The manager consumes the Stage 3 fields `pedestrian_track_id`,
+`vehicle_track_id`, `vehicle_class`, `risk_level`, `estimated_time_to_conflict`,
+`interaction_status`, `timestamp`, and current positions when available for
+visualization. IDs and timestamps are validated, and non-finite values are
+discarded. A missing conflict time is allowed; a supplied invalid conflict
+time is rejected. Input interaction dictionaries are never mutated.
+
+Only existing risk levels are used:
+
+```text
+HIGH   -> CRITICAL warning
+MEDIUM -> CAUTION warning
+LOW    -> no warning by default
+```
+
+Alerts are keyed by `(pedestrian_track_id, vehicle_track_id)`. The first
+qualifying observation creates an `ACTIVE` alert. Newer observations for the
+same pair update that alert with status `UPDATED`, including MEDIUM-to-HIGH
+escalation. Duplicate or out-of-order timestamps are ignored, so continuous
+interactions do not generate one alert per frame. If the pair has not produced
+a qualifying observation reaches the resolution timeout, the alert
+becomes `RESOLVED`. After resolution, the configurable cooldown suppresses
+rapid recreation of the same pair. The manager does not interpolate missing
+observations. `finalize()` resolves alerts still active at video end, and
+`summary()` reports lifecycle and risk totals.
+
+The current `risk_level` follows the newest accepted observation, so a HIGH
+alert can later be updated to MEDIUM and display a caution message. The
+`peak_risk_level` remains HIGH for audit history. A MEDIUM-to-HIGH change
+updates the existing alert immediately rather than creating a second alert.
+
+Run the warning-enabled manual pipeline with:
+
+```powershell
+.\.venv\Scripts\python.exe tests\manual_yolo_video_test.py `
+  .\sample-videos\night_pedestrian_crossing.mp4 `
+  --alert-resolution-timeout 0.5 --alert-cooldown 0.5 `
+  --output .\sample-videos\night_pedestrian_crossing-stage6-annotated.mp4
+```
+
+The output preserves the Stage 1–5 boxes, track IDs, trajectories, and camera
+zones. Active HIGH alerts are shown in red and MEDIUM alerts in orange with
+pair IDs and warning text. Messages may include an **estimated image-space
+time-to-conflict**; this is not physical or real-world TTC and does not
+represent a confirmed collision. This stage stores alerts in memory only and
+does not send SMS, audio, push, frontend, backend, database, or external
+notifications.
+
+Warning reliability depends on camera placement, field of view, lighting,
+detection quality, tracking stability, and the Stage 3 heuristic. Track-ID
+reuse can make two physical interactions appear to be one pair. Real-world
+warning decisions require calibrated sensors, validated operating thresholds,
+and a separate safety review.
