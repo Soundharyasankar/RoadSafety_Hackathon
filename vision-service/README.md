@@ -76,7 +76,7 @@ medium threshold:   2.0 seconds
 high threshold:     0.75 seconds
 ```
 
-These are image-space heuristics, not calibrated road distances or physical TTC. This stage does implement heuristic image-space trajectory conflict estimation and an `estimated_time_to_conflict` value; that field is deliberately named to distinguish it from physically calibrated, real-world time-to-collision. Physically calibrated collision prediction, real-world TTC, warning, near-miss, and database behavior are not implemented.
+These are image-space heuristics, not calibrated road distances or physical TTC. This stage does implement heuristic image-space trajectory conflict estimation and an `estimated_time_to_conflict` value; that field is deliberately named to distinguish it from physically calibrated, real-world time-to-collision. Physically calibrated collision prediction, real-world TTC, and database behavior are not implemented.
 
 Run deterministic tests with:
 
@@ -271,3 +271,51 @@ detection quality, tracking stability, and the Stage 3 heuristic. Track-ID
 reuse can make two physical interactions appear to be one pair. Real-world
 warning decisions require calibrated sensors, validated operating thresholds,
 and a separate safety review.
+
+## Stage 7 road-safety report generation and export
+
+`app/report_generation.py` builds a schema-versioned report from the already
+generated Stage 1–6 records and summaries. It does not rerun detection,
+tracking, movement, interaction, near-miss, hotspot, or warning analysis.
+
+The JSON report contains:
+
+- Video metadata, processing status, dimensions, FPS, frame counts, duration,
+  and analysis timestamp.
+- Detection totals, pedestrian and vehicle totals, vehicle-class distribution,
+  and unique track IDs.
+- Interaction observation totals, HIGH/MEDIUM/LOW counts, pair details, and
+  existing image-space conflict-time estimates.
+- Stage 4 image-space candidate-event details, including lifecycle, duration,
+  status history, and minimum conflict time.
+- Stage 5 camera-zone boundaries, counts, distinct tracks, class groupings,
+  durations, severity, rankings, and empty zones.
+- Stage 6 alert IDs, pair IDs, current and peak risk, messages, timestamps,
+  status, and resolution information.
+- Explicit image-space and heuristic limitations.
+
+Three UTF-8 files are generated:
+
+```text
+<video-stem>-road-safety-report.json
+<video-stem>-candidate-events.csv
+<video-stem>-hotspot-zones.csv
+```
+
+Run the complete pipeline and write reports under the default `reports`
+directory:
+
+```powershell
+.\.venv\Scripts\python.exe tests\manual_yolo_video_test.py `
+  .\sample-videos\night_pedestrian_crossing.mp4 `
+  --report-output-dir .\sample-videos\reports `
+  --output .\sample-videos\night_pedestrian_crossing-stage7-annotated.mp4
+```
+
+The report writers create the output directory, use stable column names and
+CSV escaping, serialize missing values as empty CSV cells or JSON `null`, and
+preserve valid numeric zero values. The input video is never used as an output
+report path. Report contents remain limited by camera calibration, lighting,
+detection quality, tracking stability, and the heuristic image-space risk
+model; candidate events are not confirmed collisions and camera zones are not
+geographic locations.

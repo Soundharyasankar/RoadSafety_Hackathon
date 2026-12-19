@@ -23,6 +23,7 @@ from app.interaction_analysis import RiskThresholds, analyze_frame
 from app.hotspot_analytics import HotspotAnalyzer, HotspotConfig
 from app.movement_analysis import TrajectoryAnalyzer
 from app.near_miss_detection import NearMissConfig, NearMissEventDetector
+from app.report_generation import build_report, write_reports
 from app.video_processing import VideoProcessingError, process_video
 from app.warning_system import WarningAlert, WarningConfig, WarningManager
 
@@ -79,6 +80,12 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=0.5,
         help="Seconds after resolution during which a repeated alert is suppressed",
+    )
+    parser.add_argument(
+        "--report-output-dir",
+        type=Path,
+        default=None,
+        help="Directory for JSON and CSV reports (default: <video-directory>\\reports)",
     )
     return parser.parse_args()
 
@@ -507,6 +514,37 @@ def main() -> int:
         f"active={warning_summary['active_alerts']} "
         f"resolved={warning_summary['resolved_alerts']} "
         f"by_risk={warning_summary['alerts_by_risk_level']}"
+    )
+    interaction_records = [
+        interaction
+        for frame_interactions in interaction_by_frame.values()
+        for interaction in frame_interactions
+    ]
+    report = build_report(
+        video_filename=args.video.name,
+        video_dimensions=(width, height),
+        fps=fps,
+        total_frames=total_frames,
+        processed_frames=result["frames_processed"],
+        video_duration_seconds=total_frames / fps,
+        detections_by_class=result["detections_by_class"],
+        detection_records=result["frames"],
+        interaction_records=interaction_records,
+        candidate_events=near_miss_detector.get_completed_events(),
+        hotspot_summary=hotspot_summary,
+        warning_summary=warning_summary,
+        processing_status="completed",
+    )
+    report_paths = write_reports(
+        report,
+        args.report_output_dir or args.video.parent / "reports",
+        args.video.stem,
+        source_path=args.video,
+    )
+    print(
+        f"Reports: json={report_paths['json']} "
+        f"candidate_events_csv={report_paths['candidate_events_csv']} "
+        f"hotspots_csv={report_paths['hotspots_csv']}"
     )
     for frame in result["frames"]:
         for detection in frame["detections"]:
