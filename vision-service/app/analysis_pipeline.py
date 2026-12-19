@@ -44,6 +44,7 @@ class PipelineResult:
     track_frames: dict[int, list[int]]
     duplicate_candidates: list[tuple[int, Any, Any, float]]
     trajectory_examples: dict[tuple[str, int], dict[str, Any]]
+    trajectory_trails: dict[tuple[str, int], list[dict[str, float]]]
     latest_interactions: dict[tuple[int, int], dict[str, Any]]
 
 
@@ -415,6 +416,10 @@ def run_analysis(
         for movement in movements
         if movement["velocity_pixels_per_second"] is not None
     }
+    trajectory_trails = {
+        key: [point.as_dict() for point in points]
+        for key, points in trajectory_analyzer.trail_points.items()
+    }
     latest_interactions = {
         (interaction["pedestrian_track_id"], interaction["vehicle_track_id"]): interaction
         for interactions in interaction_by_frame.values()
@@ -440,5 +445,6 @@ def run_analysis(
         track_frames=dict(track_frames),
         duplicate_candidates=duplicate_candidates,
         trajectory_examples=trajectory_examples,
+        trajectory_trails=trajectory_trails,
         latest_interactions=latest_interactions,
     )

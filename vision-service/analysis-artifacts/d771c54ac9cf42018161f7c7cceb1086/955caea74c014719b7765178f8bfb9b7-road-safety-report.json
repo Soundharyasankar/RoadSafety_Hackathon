@@ -1,0 +1,3795 @@
+{
+  "camera_hotspot_summary": {
+    "highest_risk_zones": [
+      "zone-5"
+    ],
+    "ranking": [
+      {
+        "average_event_duration_seconds": 0.7000000000000002,
+        "boundaries": {
+          "x1": 720,
+          "x2": 1440,
+          "y1": 1280,
+          "y2": 2560,
+          "zone_id": "zone-5"
+        },
+        "event_count": 2,
+        "events_by_vehicle_class": {
+          "car": 2
+        },
+        "high_risk_event_count": 2,
+        "minimum_estimated_time_to_conflict": 0.0,
+        "pedestrian_track_count": 1,
+        "severity": "MEDIUM",
+        "vehicle_track_count": 2,
+        "zone_id": "zone-5"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 0,
+          "x2": 720,
+          "y1": 0,
+          "y2": 1280,
+          "zone_id": "zone-1"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-1"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 720,
+          "x2": 1440,
+          "y1": 0,
+          "y2": 1280,
+          "zone_id": "zone-2"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-2"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 1440,
+          "x2": 2160,
+          "y1": 0,
+          "y2": 1280,
+          "zone_id": "zone-3"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-3"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 0,
+          "x2": 720,
+          "y1": 1280,
+          "y2": 2560,
+          "zone_id": "zone-4"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-4"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 1440,
+          "x2": 2160,
+          "y1": 1280,
+          "y2": 2560,
+          "zone_id": "zone-6"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-6"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 0,
+          "x2": 720,
+          "y1": 2560,
+          "y2": 3840,
+          "zone_id": "zone-7"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-7"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 720,
+          "x2": 1440,
+          "y1": 2560,
+          "y2": 3840,
+          "zone_id": "zone-8"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-8"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 1440,
+          "x2": 2160,
+          "y1": 2560,
+          "y2": 3840,
+          "zone_id": "zone-9"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-9"
+      }
+    ],
+    "total_events": 2,
+    "zones": [
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 0,
+          "x2": 720,
+          "y1": 0,
+          "y2": 1280,
+          "zone_id": "zone-1"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-1"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 720,
+          "x2": 1440,
+          "y1": 0,
+          "y2": 1280,
+          "zone_id": "zone-2"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-2"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 1440,
+          "x2": 2160,
+          "y1": 0,
+          "y2": 1280,
+          "zone_id": "zone-3"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-3"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 0,
+          "x2": 720,
+          "y1": 1280,
+          "y2": 2560,
+          "zone_id": "zone-4"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-4"
+      },
+      {
+        "average_event_duration_seconds": 0.7000000000000002,
+        "boundaries": {
+          "x1": 720,
+          "x2": 1440,
+          "y1": 1280,
+          "y2": 2560,
+          "zone_id": "zone-5"
+        },
+        "event_count": 2,
+        "events_by_vehicle_class": {
+          "car": 2
+        },
+        "high_risk_event_count": 2,
+        "minimum_estimated_time_to_conflict": 0.0,
+        "pedestrian_track_count": 1,
+        "severity": "MEDIUM",
+        "vehicle_track_count": 2,
+        "zone_id": "zone-5"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 1440,
+          "x2": 2160,
+          "y1": 1280,
+          "y2": 2560,
+          "zone_id": "zone-6"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-6"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 0,
+          "x2": 720,
+          "y1": 2560,
+          "y2": 3840,
+          "zone_id": "zone-7"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-7"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 720,
+          "x2": 1440,
+          "y1": 2560,
+          "y2": 3840,
+          "zone_id": "zone-8"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-8"
+      },
+      {
+        "average_event_duration_seconds": null,
+        "boundaries": {
+          "x1": 1440,
+          "x2": 2160,
+          "y1": 2560,
+          "y2": 3840,
+          "zone_id": "zone-9"
+        },
+        "event_count": 0,
+        "events_by_vehicle_class": {},
+        "high_risk_event_count": 0,
+        "minimum_estimated_time_to_conflict": null,
+        "pedestrian_track_count": 0,
+        "severity": "NONE",
+        "vehicle_track_count": 0,
+        "zone_id": "zone-9"
+      }
+    ],
+    "zones_without_events": [
+      "zone-1",
+      "zone-2",
+      "zone-3",
+      "zone-4",
+      "zone-6",
+      "zone-7",
+      "zone-8",
+      "zone-9"
+    ]
+  },
+  "detection_summary": {
+    "pedestrian_detection_count": 261,
+    "total_detections": 422,
+    "unique_pedestrian_track_ids": [
+      1
+    ],
+    "unique_vehicle_track_ids": [
+      8,
+      12,
+      14,
+      18
+    ],
+    "vehicle_class_distribution": {
+      "car": 161
+    },
+    "vehicle_detection_count": 161
+  },
+  "interaction_risk_summary": {
+    "interaction_pairs": [
+      {
+        "observations": [
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "invalid_data",
+            "pedestrian_position": {
+              "x": 1109.9003295898438,
+              "y": 2482.065673828125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": null,
+            "relative_velocity": null,
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.24,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1430.07080078125,
+              "y": 2488.103271484375
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1107.138916015625,
+              "y": 2481.1005859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -326.51959228515625,
+              "y": -5.8482666015625
+            },
+            "relative_velocity": {
+              "x": -158.7280273437534,
+              "y": 4.7332763671875995
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.28,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1433.6585083007812,
+              "y": 2486.9488525390625
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1106.43115234375,
+              "y": 2477.5458984375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -335.498291015625,
+              "y": -9.798583984375
+            },
+            "relative_velocity": {
+              "x": -224.46746826171358,
+              "y": -98.75793457031023
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.32,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1441.929443359375,
+              "y": 2487.344482421875
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1109.61669921875,
+              "y": 2480.7120361328125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -333.2427978515625,
+              "y": -6.239990234375
+            },
+            "relative_velocity": {
+              "x": 56.387329101563694,
+              "y": 88.9648437500019
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.36,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1442.8594970703125,
+              "y": 2486.9520263671875
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": 0.4567881352589182,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1117.9168701171875,
+              "y": 2479.3968505859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -312.53399658203125,
+              "y": -7.7376708984375
+            },
+            "relative_velocity": {
+              "x": 517.7200317382693,
+              "y": -37.44201660156163
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.4,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1430.4508666992188,
+              "y": 2487.134521484375
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": 0.57547208012783,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1120.5437927246094,
+              "y": 2478.0760498046875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -297.4214172363281,
+              "y": -7.248291015625
+            },
+            "relative_velocity": {
+              "x": 377.8144836425862,
+              "y": 12.234497070312763
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.44,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1417.9652099609375,
+              "y": 2485.3243408203125
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": 0.396877333288608,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1128.2518615722656,
+              "y": 2476.676513671875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -277.1925964355469,
+              "y": -4.4368896484375
+            },
+            "relative_velocity": {
+              "x": 505.72052001951954,
+              "y": 70.28503417968588
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.48,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1405.4444580078125,
+              "y": 2481.1134033203125
+            },
+            "vehicle_track_id": 12
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1133.9251098632812,
+              "y": 2479.5216064453125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -268.08544921875,
+              "y": 0.679443359375
+            },
+            "relative_velocity": {
+              "x": 227.6786804199267,
+              "y": 127.90832519531523
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.52,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1402.0105590820312,
+              "y": 2478.8421630859375
+            },
+            "vehicle_track_id": 12
+          }
+        ],
+        "pedestrian_track_id": 1,
+        "vehicle_track_id": 12
+      },
+      {
+        "observations": [
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "invalid_data",
+            "pedestrian_position": {
+              "x": 1106.43115234375,
+              "y": 2477.5458984375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": null,
+            "relative_velocity": null,
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.32,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 954.335205078125,
+              "y": 2555.40478515625
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1109.61669921875,
+              "y": 2480.7120361328125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 163.98245239257812,
+              "y": -69.6175537109375
+            },
+            "relative_velocity": {
+              "x": 297.16262817383443,
+              "y": 206.03332519531688
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.36,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 945.6342468261719,
+              "y": 2550.32958984375
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1117.9168701171875,
+              "y": 2479.3968505859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 177.31747436523438,
+              "y": -59.2156982421875
+            },
+            "relative_velocity": {
+              "x": 333.3755493163985,
+              "y": 260.046386718744
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.4,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 940.5993957519531,
+              "y": 2538.612548828125
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1146.4107360839844,
+              "y": 2481.77392578125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 242.15911865234375,
+              "y": -27.0693359375
+            },
+            "relative_velocity": {
+              "x": 539.3142700195239,
+              "y": 242.36602783202977
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.56,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 904.2516174316406,
+              "y": 2508.84326171875
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1158.2755737304688,
+              "y": 2484.9761962890625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 265.28125,
+              "y": -23.7857666015625
+            },
+            "relative_velocity": {
+              "x": 578.0532836914185,
+              "y": 82.08923339843925
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.6,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 892.9943237304688,
+              "y": 2508.761962890625
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1160.4957275390625,
+              "y": 2484.485595703125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 274.8964538574219,
+              "y": -28.24951171875
+            },
+            "relative_velocity": {
+              "x": 240.38009643554133,
+              "y": -111.59362792968493
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.64,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 885.5992736816406,
+              "y": 2512.735107421875
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1162.2505798339844,
+              "y": 2486.93798828125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 278.2613525390625,
+              "y": -28.4632568359375
+            },
+            "relative_velocity": {
+              "x": 84.12246704101742,
+              "y": -5.343627929687614
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.68,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 883.9892272949219,
+              "y": 2515.4012451171875
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1162.9473876953125,
+              "y": 2491.8470458984375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 266.4051513671875,
+              "y": -15.8687744140625
+            },
+            "relative_velocity": {
+              "x": -296.4050292968682,
+              "y": 314.8620605468677
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.72,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 896.542236328125,
+              "y": 2507.7158203125
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1149.8449401855469,
+              "y": 2489.5030517578125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 256.16748046875,
+              "y": -24.32861328125
+            },
+            "relative_velocity": {
+              "x": -78.78448486328318,
+              "y": -117.85339355468948
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.92,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 893.6774597167969,
+              "y": 2513.8316650390625
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1148.7537536621094,
+              "y": 2491.3687744140625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 311.1377868652344,
+              "y": -24.791259765625
+            },
+            "relative_velocity": {
+              "x": 509.9233627319296,
+              "y": -114.80865478515392
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.08,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 837.615966796875,
+              "y": 2516.1600341796875
+            },
+            "vehicle_track_id": 14
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1157.4465026855469,
+              "y": 2489.5506591796875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 330.2542419433594,
+              "y": -25.9974365234375
+            },
+            "relative_velocity": {
+              "x": 477.91137695313523,
+              "y": -30.15441894531314
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.12,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 827.1922607421875,
+              "y": 2515.548095703125
+            },
+            "vehicle_track_id": 14
+          }
+        ],
+        "pedestrian_track_id": 1,
+        "vehicle_track_id": 14
+      },
+      {
+        "observations": [
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "invalid_data",
+            "pedestrian_position": {
+              "x": 995.4423522949219,
+              "y": 2492.0042724609375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": null,
+            "relative_velocity": null,
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.16,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2081.834716796875,
+              "y": 2463.60693359375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 991.3857116699219,
+              "y": 2488.6878662109375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -1079.6780090332031,
+              "y": 26.91943359375
+            },
+            "relative_velocity": {
+              "x": 167.85888671874986,
+              "y": -36.94763183593747
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.2,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2071.063720703125,
+              "y": 2461.7684326171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 986.4822692871094,
+              "y": 2486.7269287109375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -1072.0489196777344,
+              "y": 30.931396484375
+            },
+            "relative_velocity": {
+              "x": 190.72723388671858,
+              "y": 100.2990722656249
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.24,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2058.5311889648438,
+              "y": 2455.7955322265625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 983.0298461914062,
+              "y": 2483.863525390625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -1056.2518310546875,
+              "y": 30.477783203125
+            },
+            "relative_velocity": {
+              "x": 394.9272155761715,
+              "y": -11.34033203125
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.28,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2039.2816772460938,
+              "y": 2453.3857421875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 992.7930297851562,
+              "y": 2482.4932861328125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -1033.4153442382812,
+              "y": 39.618896484375
+            },
+            "relative_velocity": {
+              "x": 570.9121704101558,
+              "y": 228.5278320312498
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.32,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2026.2083740234375,
+              "y": 2442.8743896484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 992.3889465332031,
+              "y": 2482.8961181640625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -1022.1173400878906,
+              "y": 49.66845703125
+            },
+            "relative_velocity": {
+              "x": 282.45010375976534,
+              "y": 251.23901367187477
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.36,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2014.5062866210938,
+              "y": 2433.2276611328125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 999.1614074707031,
+              "y": 2482.4371337890625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -1001.1231384277344,
+              "y": 55.7025146484375
+            },
+            "relative_velocity": {
+              "x": 524.8550415039058,
+              "y": 150.85144042968736
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.4,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 2000.2845458984375,
+              "y": 2426.734619140625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1006.0019836425781,
+              "y": 2481.786865234375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -981.0801696777344,
+              "y": 43.3834228515625
+            },
+            "relative_velocity": {
+              "x": 501.07421874999955,
+              "y": -307.9772949218747
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.44,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1987.0821533203125,
+              "y": 2438.4034423828125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1017.70703125,
+              "y": 2479.886962890625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -953.8677978515625,
+              "y": 23.38623046875
+            },
+            "relative_velocity": {
+              "x": 680.3092956542962,
+              "y": -499.92980957031205
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.48,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1971.5748291015625,
+              "y": 2456.500732421875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1024.91796875,
+              "y": 2475.8038330078125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -937.0889282226562,
+              "y": 3.6065673828125
+            },
+            "relative_velocity": {
+              "x": 419.4717407226652,
+              "y": -494.491577148448
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.52,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1962.0068969726562,
+              "y": 2472.197265625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1027.4396057128906,
+              "y": 2473.1142578125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -919.9572448730469,
+              "y": 7.30029296875
+            },
+            "relative_velocity": {
+              "x": 428.292083740234,
+              "y": 92.34313964843741
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.56,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1947.3968505859375,
+              "y": 2465.81396484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1038.2276611328125,
+              "y": 2469.00634765625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -867.097412109375,
+              "y": -4.778564453125
+            },
+            "relative_velocity": {
+              "x": 1321.4958190917957,
+              "y": -301.9714355468748
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.6,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1905.3250732421875,
+              "y": 2473.784912109375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1054.9326782226562,
+              "y": 2475.907470703125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -851.7176513671875,
+              "y": 39.1380615234375
+            },
+            "relative_velocity": {
+              "x": 136.68136596679676,
+              "y": 615.4129028320307
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.68,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1906.6503295898438,
+              "y": 2436.7694091796875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1070.18359375,
+              "y": 2479.40576171875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -826.115234375,
+              "y": 46.3265380859375
+            },
+            "relative_velocity": {
+              "x": 640.0604248046869,
+              "y": 179.71191406249983
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.72,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1896.298828125,
+              "y": 2433.0792236328125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 1.1666865135324,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1084.5754089355469,
+              "y": 2480.902099609375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -801.3825378417969,
+              "y": 44.7938232421875
+            },
+            "relative_velocity": {
+              "x": 618.3174133300776,
+              "y": -38.317871093749964
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 6.76,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1885.9579467773438,
+              "y": 2436.1082763671875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 1.1927939765945856,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1095.0609436035156,
+              "y": 2484.879150390625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -776.9296569824219,
+              "y": 45.423095703125
+            },
+            "relative_velocity": {
+              "x": 611.3220214843745,
+              "y": 15.731811523437486
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 6.8,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1871.9906005859375,
+              "y": 2439.4560546875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 1.5623653940370317,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1098.8564758300781,
+              "y": 2486.737060546875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -758.5453796386719,
+              "y": 46.0118408203125
+            },
+            "relative_velocity": {
+              "x": 459.60693359374955,
+              "y": 14.718627929687486
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 6.84,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1857.40185546875,
+              "y": 2440.7252197265625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1097.4019165039062,
+              "y": 2484.722412109375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -756.23291015625,
+              "y": 42.79052734375
+            },
+            "relative_velocity": {
+              "x": 57.811737060546825,
+              "y": -80.53283691406243
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.88,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1853.6348266601562,
+              "y": 2441.931884765625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1092.7689819335938,
+              "y": 2483.187744140625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -747.5736694335938,
+              "y": 39.189697265625
+            },
+            "relative_velocity": {
+              "x": 216.48101806640608,
+              "y": -90.02075195312491
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.92,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1840.3426513671875,
+              "y": 2443.998046875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1084.9676208496094,
+              "y": 2480.2105712890625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -746.2094421386719,
+              "y": 36.646240234375
+            },
+            "relative_velocity": {
+              "x": 34.10568237304685,
+              "y": -63.586425781249936
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 6.96,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1831.1770629882812,
+              "y": 2443.5643310546875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1076.6647338867188,
+              "y": 2480.660888671875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -735.726318359375,
+              "y": 37.08642578125
+            },
+            "relative_velocity": {
+              "x": 262.07809448242165,
+              "y": 11.00463867187499
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.0,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1812.3910522460938,
+              "y": 2443.574462890625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1070.3890991210938,
+              "y": 2482.679931640625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -736.87255859375,
+              "y": 36.5633544921875
+            },
+            "relative_velocity": {
+              "x": -28.65600585937497,
+              "y": -13.076782226562486
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.04,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1807.2616577148438,
+              "y": 2446.1165771484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1063.2435607910156,
+              "y": 2484.5699462890625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -738.5431213378906,
+              "y": 36.7969970703125
+            },
+            "relative_velocity": {
+              "x": -41.76406860351557,
+              "y": 5.841064453124993
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.08,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1801.7866821289062,
+              "y": 2447.77294921875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1057.3291931152344,
+              "y": 2483.3262939453125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -735.2059020996094,
+              "y": 33.1954345703125
+            },
+            "relative_velocity": {
+              "x": 83.4304809570312,
+              "y": -90.03906249999991
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.12,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1792.5350952148438,
+              "y": 2450.130859375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1055.0997314453125,
+              "y": 2483.2572021484375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -728.7717895507812,
+              "y": 32.529541015625
+            },
+            "relative_velocity": {
+              "x": 160.85281372070298,
+              "y": -16.647338867187486
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.16,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1783.8715209960938,
+              "y": 2450.7276611328125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1057.5197143554688,
+              "y": 2480.555908203125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -709.3789672851562,
+              "y": 28.540283203125
+            },
+            "relative_velocity": {
+              "x": 484.82055664062455,
+              "y": -99.73144531249991
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.2,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1766.898681640625,
+              "y": 2452.015625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.6892708582036519,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1058.0716857910156,
+              "y": 2478.6268310546875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -672.5476989746094,
+              "y": 23.1099853515625
+            },
+            "relative_velocity": {
+              "x": 920.7817077636711,
+              "y": -135.7574462890624
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.24,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1730.619384765625,
+              "y": 2455.516845703125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.8527124907102293,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1063.0293579101562,
+              "y": 2479.4744873046875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -645.9937744140625,
+              "y": 22.2325439453125
+            },
+            "relative_velocity": {
+              "x": 663.8481140136713,
+              "y": -21.936035156249982
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.28,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1709.0231323242188,
+              "y": 2457.241943359375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.38977623921236093,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1070.3317565917969,
+              "y": 2477.8939208984375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -591.6035461425781,
+              "y": 15.4129638671875
+            },
+            "relative_velocity": {
+              "x": 1359.755706787108,
+              "y": -170.48950195312486
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.32,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1661.935302734375,
+              "y": 2462.48095703125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.8631809718052219,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1077.3504028320312,
+              "y": 2477.482666015625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -567.9463500976562,
+              "y": 12.2640380859375
+            },
+            "relative_velocity": {
+              "x": 591.4299011230464,
+              "y": -78.72314453124993
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.36,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1645.2967529296875,
+              "y": 2465.2186279296875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.8998689536288105,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1087.0641174316406,
+              "y": 2475.677978515625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -546.7195739746094,
+              "y": 10.03271484375
+            },
+            "relative_velocity": {
+              "x": 530.6694030761714,
+              "y": -55.78308105468745
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.4,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1633.78369140625,
+              "y": 2465.645263671875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.7194238985579369,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1096.7577209472656,
+              "y": 2474.528564453125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -522.0578918457031,
+              "y": 10.315673828125
+            },
+            "relative_velocity": {
+              "x": 616.5420532226557,
+              "y": 7.0739746093749964
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.44,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1618.8156127929688,
+              "y": 2464.212890625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.8497729956181835,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1101.7762756347656,
+              "y": 2477.7196044921875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -499.4692687988281,
+              "y": 13.3388671875
+            },
+            "relative_velocity": {
+              "x": 564.7155761718745,
+              "y": 75.57983398437493
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.48,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1601.2455444335938,
+              "y": 2464.3807373046875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.9169684136001494,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1103.7854309082031,
+              "y": 2480.252197265625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -481.5776672363281,
+              "y": 14.287353515625
+            },
+            "relative_velocity": {
+              "x": 447.29003906250955,
+              "y": 23.712158203125504
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.52,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1585.3630981445312,
+              "y": 2465.96484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.6049192380892936,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1111.6206359863281,
+              "y": 2483.1826171875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -456.5454406738281,
+              "y": 12.294189453125
+            },
+            "relative_velocity": {
+              "x": 625.8056640624994,
+              "y": -49.82910156249996
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.56,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1568.1660766601562,
+              "y": 2470.888427734375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 1.0392723759246514,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1113.7176818847656,
+              "y": 2485.6728515625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -442.2174987792969,
+              "y": 10.39990234375
+            },
+            "relative_velocity": {
+              "x": 358.1985473632809,
+              "y": -47.35717773437496
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.6,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1555.9351806640625,
+              "y": 2475.27294921875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1117.6517944335938,
+              "y": 2491.436279296875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -427.47308349609375,
+              "y": 14.2236328125
+            },
+            "relative_velocity": {
+              "x": 368.6103820800778,
+              "y": 95.5932617187499
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.64,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1545.1248779296875,
+              "y": 2477.212646484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.44557344243941227,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1123.4478454589844,
+              "y": 2491.0882568359375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -398.8448181152344,
+              "y": 12.8074951171875
+            },
+            "relative_velocity": {
+              "x": 715.7066345214838,
+              "y": -35.40344238281247
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.68,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1522.2926635742188,
+              "y": 2478.28076171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.8381645312474351,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1139.0458374023438,
+              "y": 2490.4302978515625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -384.12152099609375,
+              "y": 11.0333251953125
+            },
+            "relative_velocity": {
+              "x": 368.0824279785153,
+              "y": -44.35424804687496
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 7.72,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1523.1673583984375,
+              "y": 2479.39697265625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.6289993120848069,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1145.5003967285156,
+              "y": 2489.892822265625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -365.9320373535156,
+              "y": 10.1378173828125
+            },
+            "relative_velocity": {
+              "x": 454.73709106445267,
+              "y": -22.38769531249998
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.76,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1511.4324340820312,
+              "y": 2479.7550048828125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.42788639435235504,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1140.8333435058594,
+              "y": 2490.951904296875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -341.3710632324219,
+              "y": 10.527587890625
+            },
+            "relative_velocity": {
+              "x": 614.0243530273432,
+              "y": 9.74426269531249
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 7.8,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1482.2044067382812,
+              "y": 2480.42431640625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1133.3545837402344,
+              "y": 2492.4600830078125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -350.7655944824219,
+              "y": 11.7735595703125
+            },
+            "relative_velocity": {
+              "x": -234.86328124999977,
+              "y": 31.14929199218747
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.84,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1484.1201782226562,
+              "y": 2480.6865234375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1128.8280334472656,
+              "y": 2495.00048828125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -344.0481262207031,
+              "y": 13.7471923828125
+            },
+            "relative_velocity": {
+              "x": 167.93670654296864,
+              "y": 49.34082031249996
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.88,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1472.8761596679688,
+              "y": 2481.2532958984375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1121.3944702148438,
+              "y": 2495.1158447265625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -340.79046630859375,
+              "y": 11.4661865234375
+            },
+            "relative_velocity": {
+              "x": 81.44149780273432,
+              "y": -57.02514648437495
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.92,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1462.1849365234375,
+              "y": 2483.649658203125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1112.7645263671875,
+              "y": 2495.0904541015625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -352.34405517578125,
+              "y": 11.9842529296875
+            },
+            "relative_velocity": {
+              "x": -288.8397216796872,
+              "y": 12.951660156249988
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 7.96,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1465.1085815429688,
+              "y": 2483.106201171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1100.1703186035156,
+              "y": 2492.9595947265625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -357.9666442871094,
+              "y": 9.979248046875
+            },
+            "relative_velocity": {
+              "x": -140.56472778320298,
+              "y": -50.12512207031245
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.0,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1458.136962890625,
+              "y": 2482.9803466796875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1095.0308227539062,
+              "y": 2487.8941650390625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -375.70947265625,
+              "y": 1.453857421875
+            },
+            "relative_velocity": {
+              "x": -443.57070922852506,
+              "y": -213.13476562500455
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.04,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1470.7402954101562,
+              "y": 2486.4403076171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1092.1225280761719,
+              "y": 2484.260009765625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -366.9593200683594,
+              "y": -2.8885498046875
+            },
+            "relative_velocity": {
+              "x": 218.7538146972606,
+              "y": -108.56018066405998
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.08,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1459.0818481445312,
+              "y": 2487.1485595703125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 1.4475876983784979,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1093.1338195800781,
+              "y": 2480.75732421875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -357.9919128417969,
+              "y": -4.7647705078125
+            },
+            "relative_velocity": {
+              "x": 224.18518066406727,
+              "y": -46.905517578125995
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 8.12,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1451.125732421875,
+              "y": 2485.5220947265625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.9756973646372036,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1093.8531799316406,
+              "y": 2478.466064453125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -346.4471740722656,
+              "y": -6.42236328125
+            },
+            "relative_velocity": {
+              "x": 288.6184692382746,
+              "y": -41.43981933593655
+            },
+            "risk_level": "MEDIUM",
+            "source": "video-derived-image-space",
+            "timestamp": 8.16,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1440.3003540039062,
+              "y": 2484.888427734375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.06754307449438679,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1097.4902038574219,
+              "y": 2478.3565673828125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -246.94158935546875,
+              "y": -8.9091796875
+            },
+            "relative_velocity": {
+              "x": 2487.6396179199746,
+              "y": -62.17041015625132
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.2,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1344.4317932128906,
+              "y": 2487.2657470703125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.06619866346464336,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1109.9003295898438,
+              "y": 2482.065673828125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -183.96246337890625,
+              "y": -3.098876953125
+            },
+            "relative_velocity": {
+              "x": 1574.4781494140261,
+              "y": 145.25756835937165
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.24,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1293.86279296875,
+              "y": 2485.16455078125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.14674600441171362,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1107.138916015625,
+              "y": 2481.1005859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -158.526611328125,
+              "y": -12.361083984375
+            },
+            "relative_velocity": {
+              "x": 635.8963012695448,
+              "y": -231.55517578125495
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.28,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1265.66552734375,
+              "y": 2493.461669921875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.07045528127517697,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1109.61669921875,
+              "y": 2480.7120361328125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -118.13186645507812,
+              "y": -15.199951171875
+            },
+            "relative_velocity": {
+              "x": 553.6006927490247,
+              "y": 48.52447509765797
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.36,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1227.7485656738281,
+              "y": 2495.9119873046875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.022763421846938237,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1117.9168701171875,
+              "y": 2479.3968505859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -92.4847412109375,
+              "y": -17.1470947265625
+            },
+            "relative_velocity": {
+              "x": 641.1781311035008,
+              "y": -48.67858886718638
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.4,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1210.401611328125,
+              "y": 2496.5439453125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.0009358125502758643,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1120.5437927246094,
+              "y": 2478.0760498046875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -79.04653930664062,
+              "y": -14.25390625
+            },
+            "relative_velocity": {
+              "x": 335.95504760742904,
+              "y": 72.32971191406403
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.44,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1199.59033203125,
+              "y": 2492.3299560546875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.0,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1128.2518615722656,
+              "y": 2476.676513671875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -60.329559326171875,
+              "y": -16.9544677734375
+            },
+            "relative_velocity": {
+              "x": 467.92449951170795,
+              "y": -67.51403808593594
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.48,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1188.5814208984375,
+              "y": 2493.6309814453125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.0,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1133.9251098632812,
+              "y": 2479.5216064453125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -47.60736083984375,
+              "y": -17.282470703125
+            },
+            "relative_velocity": {
+              "x": 318.0549621582099,
+              "y": -8.20007324218767
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.52,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1181.532470703125,
+              "y": 2496.8040771484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": 0.0,
+            "interaction_status": "approaching",
+            "pedestrian_position": {
+              "x": 1146.4107360839844,
+              "y": 2481.77392578125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": -15.683441162109375,
+              "y": -17.56689453125
+            },
+            "relative_velocity": {
+              "x": 798.097991943341,
+              "y": -7.110595703124837
+            },
+            "risk_level": "HIGH",
+            "source": "video-derived-image-space",
+            "timestamp": 8.56,
+            "trajectory_conflict": true,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1162.0941772460938,
+              "y": 2499.3408203125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1158.2755737304688,
+              "y": 2484.9761962890625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 12.694580078125,
+              "y": -22.5594482421875
+            },
+            "relative_velocity": {
+              "x": 709.4505310058745,
+              "y": -124.81384277344017
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.6,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1145.5809936523438,
+              "y": 2507.53564453125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1160.4957275390625,
+              "y": 2484.485595703125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 28.670745849609375,
+              "y": -28.462890625
+            },
+            "relative_velocity": {
+              "x": 399.40414428710017,
+              "y": -147.5860595703091
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.64,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1131.8249816894531,
+              "y": 2512.948486328125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1162.2505798339844,
+              "y": 2486.93798828125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 42.503143310546875,
+              "y": -29.384765625
+            },
+            "relative_velocity": {
+              "x": 345.8099365234449,
+              "y": -23.046875000000497
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.68,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1119.7474365234375,
+              "y": 2516.32275390625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1162.9473876953125,
+              "y": 2491.8470458984375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 61.23870849609375,
+              "y": -14.06982421875
+            },
+            "relative_velocity": {
+              "x": 468.3891296386611,
+              "y": 382.87353515624113
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.72,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1101.7086791992188,
+              "y": 2505.9168701171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1163.7974853515625,
+              "y": 2496.065185546875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 73.173095703125,
+              "y": -10.8729248046875
+            },
+            "relative_velocity": {
+              "x": 298.3596801757876,
+              "y": 79.9224853515642
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.76,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1090.6243896484375,
+              "y": 2506.9381103515625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1160.826904296875,
+              "y": 2499.9671630859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 85.9405517578125,
+              "y": -10.283203125
+            },
+            "relative_velocity": {
+              "x": 319.1864013671801,
+              "y": 14.743041992187159
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.8,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1074.8863525390625,
+              "y": 2510.2503662109375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1155.7343444824219,
+              "y": 2497.51025390625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 96.86550903320312,
+              "y": -8.67724609375
+            },
+            "relative_velocity": {
+              "x": 273.1239318847714,
+              "y": 40.14892578125085
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.84,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1058.8688354492188,
+              "y": 2506.1875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1153.5692749023438,
+              "y": 2492.9940185546875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 109.3265380859375,
+              "y": -21.93359375
+            },
+            "relative_velocity": {
+              "x": 311.52572631835216,
+              "y": -331.4086914062423
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.88,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1044.2427368164062,
+              "y": 2514.9276123046875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1149.8449401855469,
+              "y": 2489.5030517578125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 115.09524536132812,
+              "y": -23.636474609375
+            },
+            "relative_velocity": {
+              "x": 144.2176818847687,
+              "y": -42.57202148437591
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.92,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1034.7496948242188,
+              "y": 2513.1395263671875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1150.9530944824219,
+              "y": 2513.1912841796875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 133.83123779296875,
+              "y": 4.3629150390625
+            },
+            "relative_velocity": {
+              "x": 468.3998107910048,
+              "y": 699.9847412109214
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 8.96,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1017.1218566894531,
+              "y": 2508.828369140625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1144.0196533203125,
+              "y": 2497.8551025390625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 141.46478271484375,
+              "y": -17.7650146484375
+            },
+            "relative_velocity": {
+              "x": 190.8386230468791,
+              "y": -553.1982421875118
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.0,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 1002.5548706054688,
+              "y": 2515.6201171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1142.3721923828125,
+              "y": 2495.3790283203125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 149.7547607421875,
+              "y": -20.7703857421875
+            },
+            "relative_velocity": {
+              "x": 207.24945068359816,
+              "y": -75.1342773437516
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.04,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 992.617431640625,
+              "y": 2516.1494140625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1148.7537536621094,
+              "y": 2491.3687744140625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 176.77420043945312,
+              "y": -21.8575439453125
+            },
+            "relative_velocity": {
+              "x": 675.4859924316249,
+              "y": -27.178955078124375
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.08,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 971.9795532226562,
+              "y": 2513.226318359375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1169.529052734375,
+              "y": 2487.2099609375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 317.22315979003906,
+              "y": -29.7423095703125
+            },
+            "relative_velocity": {
+              "x": 1797.9845046996986,
+              "y": -105.09185791015486
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.16,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 852.3058929443359,
+              "y": 2516.9522705078125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1186.9373168945312,
+              "y": 2486.404296875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 362.3020477294922,
+              "y": -32.5731201171875
+            },
+            "relative_velocity": {
+              "x": 1126.9721984863522,
+              "y": -70.7702636718765
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.2,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 824.6352691650391,
+              "y": 2518.9774169921875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1201.6897583007812,
+              "y": 2484.1527099609375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 387.20318603515625,
+              "y": -37.810546875
+            },
+            "relative_velocity": {
+              "x": 622.5284576415872,
+              "y": -130.9356689453095
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.24,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 814.486572265625,
+              "y": 2521.9632568359375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1209.9214477539062,
+              "y": 2485.84228515625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 401.5382385253906,
+              "y": -38.2034912109375
+            },
+            "relative_velocity": {
+              "x": 358.376312255867,
+              "y": -9.823608398437706
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.28,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 808.3832092285156,
+              "y": 2524.0457763671875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1215.9728393554688,
+              "y": 2486.744384765625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 412.81121826171875,
+              "y": -39.109619140625
+            },
+            "relative_velocity": {
+              "x": 281.82449340819664,
+              "y": -22.653198242186978
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.32,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 803.16162109375,
+              "y": 2525.85400390625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1219.2745361328125,
+              "y": 2483.8489990234375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 427.2805633544922,
+              "y": -42.5604248046875
+            },
+            "relative_velocity": {
+              "x": 361.73362731934367,
+              "y": -86.27014160156435
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.36,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 791.9939727783203,
+              "y": 2526.409423828125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1223.1345825195312,
+              "y": 2483.7662353515625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 439.73341369628906,
+              "y": -42.4853515625
+            },
+            "relative_velocity": {
+              "x": 311.32125854491466,
+              "y": 1.876831054687457
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.4,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 783.4011688232422,
+              "y": 2526.2515869140625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1228.525390625,
+              "y": 2481.7857666015625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 451.47669982910156,
+              "y": -45.593505859375
+            },
+            "relative_velocity": {
+              "x": 293.58215332031875,
+              "y": -77.70385742187666
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.44,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 777.0486907958984,
+              "y": 2527.3792724609375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1235.9598388671875,
+              "y": 2482.4718017578125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 464.91148376464844,
+              "y": -47.8092041015625
+            },
+            "relative_velocity": {
+              "x": 335.86959838866414,
+              "y": -55.39245605468622
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.48,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 771.0483551025391,
+              "y": 2530.281005859375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1244.0166015625,
+              "y": 2486.733154296875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 481.7994079589844,
+              "y": -45.5189208984375
+            },
+            "relative_velocity": {
+              "x": 422.1981048584074,
+              "y": 57.25708007812622
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.52,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 762.2171936035156,
+              "y": 2532.2520751953125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1241.0948486328125,
+              "y": 2491.353271484375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 487.6160583496094,
+              "y": -43.5479736328125
+            },
+            "relative_velocity": {
+              "x": 145.41625976562165,
+              "y": 49.27368164062386
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.56,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 753.4787902832031,
+              "y": 2534.9012451171875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1244.4751586914062,
+              "y": 2491.0245361328125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 497.40699768066406,
+              "y": -46.20849609375
+            },
+            "relative_velocity": {
+              "x": 244.77348327637242,
+              "y": -66.51306152343892
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.6,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 747.0681610107422,
+              "y": 2537.2330322265625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1247.5697631835938,
+              "y": 2490.5567626953125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 509.5297546386719,
+              "y": -46.817626953125
+            },
+            "relative_velocity": {
+              "x": 303.0689239501883,
+              "y": -15.228271484374648
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.64,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 738.0400085449219,
+              "y": 2537.3743896484375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1255.8543701171875,
+              "y": 2487.890869140625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 526.4247741699219,
+              "y": -50.4796142578125
+            },
+            "relative_velocity": {
+              "x": 422.375488281259,
+              "y": -91.54968261718945
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.68,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 729.4295959472656,
+              "y": 2538.3704833984375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1254.4093017578125,
+              "y": 2487.0782470703125
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 525.9663543701172,
+              "y": -50.6754150390625
+            },
+            "relative_velocity": {
+              "x": -11.460494995116925,
+              "y": -4.895019531249886
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.72,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 728.4429473876953,
+              "y": 2537.753662109375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1249.8624877929688,
+              "y": 2486.8883056640625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 527.6125183105469,
+              "y": -49.4752197265625
+            },
+            "relative_velocity": {
+              "x": 41.154098510743054,
+              "y": 30.00488281250064
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.76,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 722.2499694824219,
+              "y": 2536.363525390625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "no_predicted_conflict",
+            "pedestrian_position": {
+              "x": 1244.72802734375,
+              "y": 2485.6373291015625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 524.1679077148438,
+              "y": -51.8065185546875
+            },
+            "relative_velocity": {
+              "x": -86.11526489257614,
+              "y": -58.28247070312365
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.8,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 720.5601196289062,
+              "y": 2537.44384765625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1235.1714477539062,
+              "y": 2482.8114013671875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 529.4562225341797,
+              "y": -55.53759765625
+            },
+            "relative_velocity": {
+              "x": 132.20787048340125,
+              "y": -93.27697753906449
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.84,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 705.7152252197266,
+              "y": 2538.3489990234375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1232.8759155273438,
+              "y": 2479.2332763671875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 540.229736328125,
+              "y": -60.22021484375
+            },
+            "relative_velocity": {
+              "x": 269.33784484862656,
+              "y": -117.0654296874973
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.88,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 692.6461791992188,
+              "y": 2539.4534912109375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1228.9892578125,
+              "y": 2478.12451171875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 565.3689422607422,
+              "y": -59.9437255859375
+            },
+            "relative_velocity": {
+              "x": 290.04783630370315,
+              "y": -8.848571777343853
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 9.96,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 663.6203155517578,
+              "y": 2538.0682373046875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1232.4900512695312,
+              "y": 2464.9830322265625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 607.0836791992188,
+              "y": -75.8875732421875
+            },
+            "relative_velocity": {
+              "x": 368.5791015624923,
+              "y": -130.96618652343773
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.08,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 625.4063720703125,
+              "y": 2540.87060546875
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1250.4290771484375,
+              "y": 2459.143310546875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 637.861701965332,
+              "y": -80.2808837890625
+            },
+            "relative_velocity": {
+              "x": 769.4505691528484,
+              "y": -109.83276367187733
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.12,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 612.5673751831055,
+              "y": 2539.4241943359375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1269.9556274414062,
+              "y": 2459.0491943359375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 671.1138687133789,
+              "y": -78.316162109375
+            },
+            "relative_velocity": {
+              "x": 831.3041687011528,
+              "y": 49.11804199218637
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.16,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 598.8417587280273,
+              "y": 2537.3653564453125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1278.5119018554688,
+              "y": 2457.3074951171875
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 696.6332626342773,
+              "y": -80.6182861328125
+            },
+            "relative_velocity": {
+              "x": 637.9848480224746,
+              "y": -57.55310058593873
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.2,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 581.8786392211914,
+              "y": 2537.92578125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1320.3345947265625,
+              "y": 2450.2952880859375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 817.7604389190674,
+              "y": -100.4276123046875
+            },
+            "relative_velocity": {
+              "x": 569.6883042653484,
+              "y": -45.94421386718783
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.44,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 502.5741558074951,
+              "y": 2550.722900390625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1317.1465454101562,
+              "y": 2454.3218994140625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 827.3836727142334,
+              "y": -96.6431884765625
+            },
+            "relative_velocity": {
+              "x": 240.58084487914485,
+              "y": 94.61059570312281
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.48,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 489.76287269592285,
+              "y": 2550.965087890625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1313.1195068359375,
+              "y": 2456.935302734375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 835.2862749099731,
+              "y": -94.42724609375
+            },
+            "relative_velocity": {
+              "x": 197.56505489349786,
+              "y": 55.39855957031368
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.52,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 477.83323192596436,
+              "y": 2551.362548828125
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1300.8159790039062,
+              "y": 2460.2431640625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 836.2756714820862,
+              "y": -90.47412109375
+            },
+            "relative_velocity": {
+              "x": 24.73491430282536,
+              "y": 98.82812499999773
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.56,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 464.54030752182007,
+              "y": 2550.71728515625
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1314.2893676757812,
+              "y": 2471.9486083984375
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 879.0223388671875,
+              "y": -95.53125
+            },
+            "relative_velocity": {
+              "x": 80.31326293945364,
+              "y": -13.994750976563843
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 10.76,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 435.26702880859375,
+              "y": 2567.4798583984375
+            },
+            "vehicle_track_id": 8
+          },
+          {
+            "estimated_time_to_conflict": null,
+            "interaction_status": "moving_away",
+            "pedestrian_position": {
+              "x": 1367.4907836914062,
+              "y": 2500.3160400390625
+            },
+            "pedestrian_track_id": 1,
+            "relative_position": {
+              "x": 1000.8890991210938,
+              "y": -83.8094482421875
+            },
+            "relative_velocity": {
+              "x": 342.96211829552806,
+              "y": 150.46339768630017
+            },
+            "risk_level": "LOW",
+            "source": "video-derived-image-space",
+            "timestamp": 11.28,
+            "trajectory_conflict": false,
+            "vehicle_class": "car",
+            "vehicle_position": {
+              "x": 366.6016845703125,
+              "y": 2584.12548828125
+            },
+            "vehicle_track_id": 8
+          }
+        ],
+        "pedestrian_track_id": 1,
+        "vehicle_track_id": 8
+      }
+    ],
+    "risk_counts": {
+      "HIGH": 19,
+      "LOW": 90,
+      "MEDIUM": 12
+    },
+    "total_interaction_observations": 121
+  },
+  "limitations": [
+    "Image-space estimates are not physically calibrated real-world TTC.",
+    "Near-miss records are candidate events, not confirmed collisions.",
+    "Camera zones represent image-space regions, not geographic locations.",
+    "Results depend on lighting, camera angle, detection quality, and tracking stability.",
+    "Risk estimates are based on heuristic trajectory analysis."
+  ],
+  "near_miss_candidate_events": [
+    {
+      "duration_seconds": 0.08000000000000007,
+      "end_timestamp": 8.48,
+      "event_id": "near-miss-1-12-1",
+      "event_status": "CLOSED",
+      "interaction_status_history": [
+        "approaching",
+        "approaching",
+        "approaching"
+      ],
+      "last_observed_timestamp": 8.48,
+      "minimum_estimated_time_to_conflict": 0.396877333288608,
+      "observation_count": 3,
+      "peak_interaction_status": "approaching",
+      "peak_risk_level": "HIGH",
+      "pedestrian_track_id": 1,
+      "representative_position": {
+        "x": 1274.1838684082031,
+        "y": 2483.2656860351562
+      },
+      "source": "video-derived-image-space",
+      "start_timestamp": 8.4,
+      "vehicle_class": "car",
+      "vehicle_track_id": 12
+    },
+    {
+      "duration_seconds": 1.3200000000000003,
+      "end_timestamp": 8.56,
+      "event_id": "near-miss-1-8-1",
+      "event_status": "CLOSED",
+      "interaction_status_history": [
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching",
+        "approaching"
+      ],
+      "last_observed_timestamp": 8.56,
+      "minimum_estimated_time_to_conflict": 0.0,
+      "observation_count": 16,
+      "peak_interaction_status": "approaching",
+      "peak_risk_level": "HIGH",
+      "pedestrian_track_id": 1,
+      "representative_position": {
+        "x": 1394.3455352783203,
+        "y": 2467.0718383789062
+      },
+      "source": "video-derived-image-space",
+      "start_timestamp": 7.24,
+      "vehicle_class": "car",
+      "vehicle_track_id": 8
+    }
+  ],
+  "report_type": "road-safety-analysis",
+  "schema_version": "roadguard.report.v1",
+  "video_analysis": {
+    "analysis_timestamp": "2026-12-19T14:57:24.364160+00:00",
+    "fps": 25.0,
+    "processed_frames": 293,
+    "processing_status": "completed",
+    "total_frames": 293,
+    "video_duration_seconds": 11.72,
+    "video_filename": "955caea74c014719b7765178f8bfb9b7.mp4",
+    "video_height": 3840,
+    "video_width": 2160
+  },
+  "warning_alert_summary": {
+    "active_alerts": 0,
+    "alerts": [
+      {
+        "alert_id": "alert-1-12-1",
+        "alert_message": "CRITICAL: High-risk interaction detected between pedestrian P1 and car V12. Estimated image-space time-to-conflict: 0.397s; this is not real-world TTC.",
+        "estimated_time_to_conflict": 0.396877333288608,
+        "event_timestamp": 8.4,
+        "interaction_status": "approaching",
+        "last_updated_timestamp": 8.48,
+        "peak_risk_level": "HIGH",
+        "pedestrian_position": {
+          "x": 1128.2518615722656,
+          "y": 2476.676513671875
+        },
+        "pedestrian_track_id": 1,
+        "resolved_timestamp": 9.0,
+        "risk_level": "HIGH",
+        "source": "video-derived-image-space",
+        "status": "RESOLVED",
+        "timestamp": 8.4,
+        "vehicle_class": "car",
+        "vehicle_position": {
+          "x": 1405.4444580078125,
+          "y": 2481.1134033203125
+        },
+        "vehicle_track_id": 12
+      },
+      {
+        "alert_id": "alert-1-8-1",
+        "alert_message": "CRITICAL: High-risk interaction detected between pedestrian P1 and car V8. Estimated image-space time-to-conflict: 0.000s; this is not real-world TTC.",
+        "estimated_time_to_conflict": 0.0,
+        "event_timestamp": 6.76,
+        "interaction_status": "approaching",
+        "last_updated_timestamp": 8.56,
+        "peak_risk_level": "HIGH",
+        "pedestrian_position": {
+          "x": 1146.4107360839844,
+          "y": 2481.77392578125
+        },
+        "pedestrian_track_id": 1,
+        "resolved_timestamp": 9.08,
+        "risk_level": "HIGH",
+        "source": "video-derived-image-space",
+        "status": "RESOLVED",
+        "timestamp": 6.76,
+        "vehicle_class": "car",
+        "vehicle_position": {
+          "x": 1162.0941772460938,
+          "y": 2499.3408203125
+        },
+        "vehicle_track_id": 8
+      }
+    ],
+    "alerts_by_risk_level": {
+      "HIGH": 2,
+      "MEDIUM": 0
+    },
+    "alerts_by_status": {
+      "ACTIVE": 0,
+      "RESOLVED": 2,
+      "UPDATED": 0
+    },
+    "resolved_alerts": 2,
+    "total_alerts": 2
+  }
+}

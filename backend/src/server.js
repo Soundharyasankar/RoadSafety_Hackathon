@@ -5,11 +5,13 @@ import mongoose from 'mongoose';
 import pinoHttp from 'pino-http';
 import { Event } from './models/event.js';
 import { calculateRisk } from './services/risk.js';
+import { createAnalysisJobsRouter } from './routes/analysis-jobs.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 app.use(pinoHttp());
+app.use('/api/analysis-jobs', createAnalysisJobsRouter());
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'roadguard-api' }));
 app.post('/api/auth/login', (req, res) => {

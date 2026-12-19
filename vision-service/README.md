@@ -88,6 +88,93 @@ does not describe simulated risk values as video analysis. All Stage 3
 conflict times remain image-space heuristic estimates and are not physically
 calibrated real-world TTC.
 
+## Stage 8 Milestone 3: asynchronous analysis jobs
+
+Milestone 3 adds bounded, in-process analysis jobs around the reusable
+pipeline. Existing `/health`, `/risk`, and `/analyze` endpoints are unchanged.
+
+### Configuration
+
+The job service uses these optional environment variables:
+
+```text
+ANALYSIS_UPLOAD_DIRECTORY=./analysis-uploads
+ANALYSIS_OUTPUT_DIRECTORY=./analysis-artifacts
+MAX_ANALYSIS_UPLOAD_BYTES=104857600
+ANALYSIS_MAX_WORKERS=1
+ANALYSIS_MAX_QUEUE_SIZE=2
+```
+
+The default upload limit is 100 MiB. Uploads are streamed in chunks, assigned
+generated server-side filenames, and never use the client filename as a path.
+The default bounded capacity accepts one active analysis and two queued
+analyses. When all capacity is occupied, a new upload receives HTTP `503`.
+
+### Job endpoints
+
+Create a job:
+
+```powershell
+curl.exe -X POST http://localhost:8000/analysis-jobs `
+  -F "video=@sample-videos\night_pedestrian_crossing.mp4"
+```
+
+Response (`202`):
+
+```json
+{
+  "analysis_id": "generated-id",
+  "status": "queued"
+}
+```
+
+Inspect status:
+
+```text
+GET /analysis-jobs/{analysis_id}
+```
+
+The response contains `queued`, `processing`, `completed`, or `failed`,
+timestamps, safe artifact filenames, and a compact summary when complete.
+Progress is currently `null`: the existing pipeline does not expose a reliable
+processed-frame callback without changing its established frame-processing
+behavior.
+
+Retrieve the compact completed result:
+
+```text
+GET /analysis-jobs/{analysis_id}/result
+```
+
+The result contains video metadata, detection summaries, interaction-risk
+summaries, candidate events, hotspot summaries, warning summaries, and
+limitations. Unbounded per-frame detection arrays are not returned.
+
+Download reports:
+
+```text
+GET /analysis-jobs/{analysis_id}/reports/json
+GET /analysis-jobs/{analysis_id}/reports/candidate-events-csv
+GET /analysis-jobs/{analysis_id}/reports/hotspot-zones-csv
+```
+
+Download the annotated video:
+
+```text
+GET /analysis-jobs/{analysis_id}/annotated-video
+```
+
+Jobs return `404` for unknown IDs, `409` while processing is incomplete,
+`422` for sanitized analysis failures, `400` for unsupported report types, and
+`413` for uploads exceeding the configured size limit.
+
+Jobs and their state are stored in memory only. Upload files are removed after
+processing, while successful report and annotated-video artifacts remain in
+the configured artifact directory. Failed-job artifacts are cleaned up. A
+service restart loses queued, processing, and completed job state; this
+milestone does not provide durable storage, external queues, or
+production-grade job durability.
+
 If no `MODEL_PATH` or `--model` is supplied, Ultralytics attempts to load `yolo11n.pt` and may download it on first use. A missing model, unavailable download, unsupported video, unreadable video, or inference error is reported and exits non-zero. The script reports whether CUDA is available but runs on CPU when it is not.
 
 ## Stage 2 movement analysis
