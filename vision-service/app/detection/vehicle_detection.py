@@ -10,6 +10,9 @@ SUPPORTED_CLASSES = {
     5: "bus",
     7: "truck",
 }
+CLASS_NAME_ALIASES = {
+    "person": "pedestrian",
+}
 
 
 class DetectionModelError(RuntimeError):
@@ -60,7 +63,8 @@ def normalize_detection(
     if class_names and normalized_id in SUPPORTED_CLASSES:
         configured_name = class_names[normalized_id] if isinstance(class_names, dict) else class_names[normalized_id]
         if configured_name:
-            class_name = str(configured_name).lower()
+            configured_name = str(configured_name).lower()
+            class_name = CLASS_NAME_ALIASES.get(configured_name, configured_name)
     values = [_scalar(value) for value in coordinates]
     if len(values) != 4:
         raise ValueError("a bounding box must contain four coordinates")
