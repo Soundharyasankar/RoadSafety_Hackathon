@@ -48,5 +48,28 @@ def test_detector_uses_mocked_model_and_bytetrack():
             assert kwargs["persist"] is True
             return [model_result]
 
-    detections = VehiclePedestrianDetector(model=FakeModel()).detect_frame(object())
+    detections = VehiclePedestrianDetector(model=FakeModel()).detect_frame(
+        SimpleNamespace(shape=(100, 100, 3))
+    )
     assert detections[0]["class_name"] == "pedestrian"
+
+
+def test_bounding_box_is_clipped_to_frame_dimensions():
+    result = normalize_detection(
+        0,
+        0.8,
+        [-5, 10, 120, 110],
+        frame_width=100,
+        frame_height=100,
+    )
+    assert result["bounding_box"] == {
+        "x1": 0.0,
+        "y1": 10.0,
+        "x2": 100.0,
+        "y2": 100.0,
+    }
+
+
+def test_invalid_or_degenerate_bounding_box_is_filtered():
+    assert normalize_detection(0, 0.8, [30, 30, 10, 40]) is None
+    assert normalize_detection(0, 0.8, [float("nan"), 0, 10, 10]) is None
