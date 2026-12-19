@@ -45,3 +45,164 @@ The script uses the production `VehiclePedestrianDetector` and `process_video` i
 The annotated output includes class labels, confidence scores, and tracking IDs. The script also reports frame dimensions, portrait/landscape orientation, FPS, duration, box-bound violations, track gaps, and high-overlap same-class detections. The result source is `video-derived`, and detections alone are not collision prediction.
 
 If no `MODEL_PATH` or `--model` is supplied, Ultralytics attempts to load `yolo11n.pt` and may download it on first use. A missing model, unavailable download, unsupported video, unreadable video, or inference error is reported and exits non-zero. The script reports whether CUDA is available but runs on CPU when it is not.
+
+## Stage 2 movement analysis
+
+`app/movement_analysis.py` is a reusable pixel-trajectory module. It keys history by `(class_name, track_id)`, calculates bounding-box centers, and uses `frame_index / FPS` timestamps to calculate elapsed time, horizontal and vertical movement, direction, displacement, and pixel velocity. A missing observation does not reset a track; the next observation uses the actual elapsed frame gap. Pixel velocity is image-space only and is not km/h.
+
+The manual smoke test can visualize recent center points, class-colored trails, and movement arrows:
+
+```powershell
+.\.venv\Scripts\python.exe tests\manual_yolo_video_test.py `
+  .\sample-videos\night_pedestrian_crossing.mp4 `
+  --trail-points 30 --smoothing-alpha 0.35 `
+  --output .\sample-videos\night_pedestrian_crossing-stage2-annotated.mp4
+```
+
+Trails contain only observed centers; missing detections are not connected by synthetic straight-line interpolation. `--trail-points` bounds each `(class_name, track_id)` trail. `--smoothing-alpha` enables an exponential moving average for pixel velocity while retaining the raw velocity in the output. An alpha of `1` uses raw velocity. Neither raw nor smoothed pixel velocity represents real-world speed.
+
+The available night validation video is portrait (`2160x3840`), 25 FPS, 293 frames, and 11.720 seconds. The latest run processed all 293 frames, produced 261 pedestrian and 161 car detections, and reported zero bounding-box violations. It generated five repeated track IDs and five movement trajectories. No daytime video is currently present under `sample-videos/`; daytime validation remains pending.
+
+## Stage 3 interaction analysis
+
+`app/interaction_analysis.py` consumes Stage 2 movement records and evaluates only pedestrian–vehicle pairs. For each pair it calculates image-space relative position and relative velocity, projects both positions through a configurable short horizon, and estimates the first time the projected separation enters a configurable pixel conflict radius. Pairs moving apart, moving in parallel without a projected intersection, stationary pairs, and invalid movement data return LOW/no-conflict results rather than a false HIGH risk.
+
+The default manual-demo parameters are:
+
+```text
+prediction horizon: 2.0 seconds
+conflict radius:    80 pixels
+medium threshold:   2.0 seconds
+high threshold:     0.75 seconds
+```
+
+These are image-space heuristics, not calibrated road distances or physical TTC. This stage does implement heuristic image-space trajectory conflict estimation and an `estimated_time_to_conflict` value; that field is deliberately named to distinguish it from physically calibrated, real-world time-to-collision. Physically calibrated collision prediction, real-world TTC, warning, near-miss, and database behavior are not implemented.
+
+Run deterministic tests with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+The manual video demonstration prints pedestrian ID, vehicle ID, interaction status, projected conflict status, estimated image-space conflict time, and risk level after the existing detection and movement output.
+
+The latest night validation used:
+
+```text
+293 frames, 422 detections, 5 repeated track IDs, 0 box violations
+3 observed pedestrian–vehicle pair results
+all observed pairs: LOW / no predicted conflict
+```
+
+The annotated Stage 3 output is written separately to:
+
+```text
+sample-videos/night_pedestrian_crossing-stage3-annotated.mp4
+```
+
+## Stage 4 near-miss candidate events
+
+`app/near_miss_detection.py` consumes Stage 3 interaction results. It does not
+repeat the risk calculation. An observation is eligible only when it has a
+valid pedestrian/vehicle track pair, a finite timestamp and estimated
+image-space conflict time, `trajectory_conflict` is true, and `risk_level` is
+`HIGH`. MEDIUM or LOW observations and proximity without trajectory-conflict
+evidence are ignored.
+
+Eligible observations are grouped by `(pedestrian_track_id, vehicle_track_id)`.
+Repeated observations update one `ACTIVE` event rather than creating a new
+event per frame. The default `0.5` second event-gap tolerance allows a brief
+missing observation to continue the same event when the pair reappears. A
+larger gap closes the previous event at its last observed timestamp and starts
+a new event. No missing observation or risk value is interpolated. Duplicate
+and out-of-order timestamps are ignored.
+
+Event identity is limited by the tracking data supplied by ByteTrack. The
+detector cannot determine whether a later observation with the same track IDs
+belongs to the same physical objects after ByteTrack has reused those IDs.
+The gap tolerance prevents continuation across gaps larger than its configured
+window, but it cannot detect ID reuse that occurs within that window. This is
+an explicit limitation rather than a second tracking system.
+
+Each event records its stable event ID, pair IDs, vehicle class, start and last
+observed timestamps, optional end timestamp, duration, observation count,
+minimum estimated image-space conflict time, peak interaction status, and
+`ACTIVE` or `CLOSED` lifecycle state. `finalize()` closes active events at the
+end of a video. `summary()` reports total, active and closed counts, vehicle
+class/risk groupings, durations, and serialized event details.
+
+The manual demonstration feeds the existing Stage 3 results into the event
+detector and accepts an optional gap tolerance:
+
+```powershell
+.\.venv\Scripts\python.exe tests\manual_yolo_video_test.py `
+  .\sample-videos\night_pedestrian_crossing.mp4 `
+  --event-gap-tolerance 0.5 `
+  --output .\sample-videos\night_pedestrian_crossing-stage4-annotated.mp4
+```
+
+These are image-space near-miss **candidate events**, not confirmed real-world
+near misses. The system has no camera calibration, physical distance model,
+real-world speed, physically calibrated collision probability, database
+persistence, warning notification, or Stage 5 hotspot analytics.
+
+## Stage 5 camera-based hotspot analytics
+
+`app/hotspot_analytics.py` aggregates Stage 4 image-space candidate events
+into rectangular zones in a fixed camera view. It is not GPS-based geographic
+hotspot mapping. The default grid is three rows by three columns, with stable
+row-major IDs `zone-1` through `zone-9`. Boundaries are calculated from the
+actual video width and height using integer division, so portrait and
+landscape frames are supported and non-even dimensions remain fully covered
+without overlapping zones.
+
+Each Stage 4 event is assigned once using its stored
+`representative_position`. The position is selected when the Stage 4 event is
+created: an explicit conflict or representative position is preferred;
+otherwise the midpoint of the Stage 3 pedestrian and vehicle current
+positions is stored. Events without a finite position are not assigned to an
+arbitrary zone. Bounding boxes are not counted in multiple zones.
+
+For each zone, the analyzer reports candidate event count, HIGH-risk candidate
+count, distinct pedestrian and vehicle track counts, vehicle-class grouping,
+average candidate duration, minimum estimated image-space conflict time, and a
+configurable heuristic severity:
+
+```text
+0 events:      NONE
+1 event:       LOW
+2–3 events:    MEDIUM
+4+ events:     HIGH
+```
+
+Zones are ranked by descending candidate event count and then by stable zone
+ID. Zones with no events remain in the output. These rankings describe
+concentrations of image-space candidate events in this camera view; they do
+not establish that a real-world road location has a high accident rate.
+
+The complete manual pipeline is:
+
+```text
+YOLO detection -> ByteTrack -> movement analysis -> interaction risk
+-> near-miss candidate events -> camera-zone hotspot analytics
+```
+
+Run the Stage 5 demonstration with:
+
+```powershell
+.\.venv\Scripts\python.exe tests\manual_yolo_video_test.py `
+  .\sample-videos\night_pedestrian_crossing.mp4 `
+  --hotspot-rows 3 --hotspot-columns 3 `
+  --output .\sample-videos\night_pedestrian_crossing-stage5-annotated.mp4
+```
+
+The annotated video retains detection boxes, labels, IDs, centers, trails, and
+movement arrows, and adds zone boundaries, zone IDs, event counts, and
+severity-based highlighting. Hotspot counts are updated from observed Stage 4
+events during processing and summarized again after finalization.
+
+Hotspot results depend on camera placement, camera angle, field of view,
+lighting, detection quality, tracking stability, image-space movement
+estimation, Stage 3 risk heuristics, and Stage 4 event grouping. Geographic
+hotspot analysis requires GPS data or camera calibration and is outside this
+stage.

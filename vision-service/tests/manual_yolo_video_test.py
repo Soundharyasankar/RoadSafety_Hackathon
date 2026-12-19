@@ -19,6 +19,10 @@ import cv2
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.detection.vehicle_detection import DetectionModelError, VehiclePedestrianDetector
+from app.interaction_analysis import RiskThresholds, analyze_frame
+from app.hotspot_analytics import HotspotAnalyzer, HotspotConfig
+from app.movement_analysis import TrajectoryAnalyzer
+from app.near_miss_detection import NearMissConfig, NearMissEventDetector
 from app.video_processing import VideoProcessingError, process_video
 
 
@@ -33,6 +37,35 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=None,
         help="Annotated MP4 output path (default: <video-stem>-annotated.mp4)",
+    )
+    parser.add_argument("--trail-points", type=int, default=30, help="Recent center points to draw per track")
+    parser.add_argument(
+        "--smoothing-alpha",
+        type=float,
+        default=0.35,
+        help="EMA alpha for smoothed pixel velocity (1 uses raw velocity)",
+    )
+    parser.add_argument("--prediction-horizon", type=float, default=2.0, help="Image-space projection horizon in seconds")
+    parser.add_argument("--conflict-distance", type=float, default=80.0, help="Projected conflict radius in pixels")
+    parser.add_argument(
+        "--event-gap-tolerance",
+        type=float,
+        default=0.5,
+        help="Seconds of missing observations tolerated within one candidate event",
+    )
+    parser.add_argument("--hotspot-rows", type=int, default=3, help="Camera hotspot grid rows")
+    parser.add_argument("--hotspot-columns", type=int, default=3, help="Camera hotspot grid columns")
+    parser.add_argument(
+        "--hotspot-medium-events",
+        type=int,
+        default=2,
+        help="Candidate events needed for MEDIUM hotspot severity",
+    )
+    parser.add_argument(
+        "--hotspot-high-events",
+        type=int,
+        default=4,
+        help="Candidate events needed for HIGH hotspot severity",
     )
     return parser.parse_args()
 
@@ -49,13 +82,68 @@ def intersection_over_union(first: dict[str, float], second: dict[str, float]) -
     return intersection / union if union else 0.0
 
 
-def draw_detections(frame: Any, detections: list[dict[str, Any]]) -> Any:
+def draw_detections(
+    frame: Any,
+    detections: list[dict[str, Any]],
+    movements: list[dict[str, Any]],
+    analyzer: TrajectoryAnalyzer,
+    hotspot_summary: dict[str, Any] | None = None,
+) -> Any:
+    if hotspot_summary is not None:
+        severity_colors = {
+            "NONE": (110, 110, 110),
+            "LOW": (140, 200, 140),
+            "MEDIUM": (0, 190, 255),
+            "HIGH": (0, 0, 255),
+        }
+        for zone in hotspot_summary["zones"]:
+            boundaries = zone["boundaries"]
+            color = severity_colors[zone["severity"]]
+            start = (boundaries["x1"], boundaries["y1"])
+            end = (boundaries["x2"], boundaries["y2"])
+            cv2.rectangle(frame, start, end, color, 2)
+            label = f"{zone['zone_id']} events={zone['event_count']}"
+            cv2.putText(
+                frame,
+                label,
+                (start[0] + 8, min(frame.shape[0] - 10, start[1] + 25)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.65,
+                color,
+                2,
+            )
+    movement_by_track = {
+        (movement["class_name"], movement["track_id"]): movement
+        for movement in movements
+    }
+    for key, trail in analyzer.trail_points.items():
+        if len(trail) < 2:
+            continue
+        color = (0, 0, 255) if key[0] == "pedestrian" else (0, 200, 0)
+        points = [(int(point.x), int(point.y)) for point in trail]
+        for start, end in zip(points, points[1:]):
+            cv2.line(frame, start, end, color, 3)
     for detection in detections:
         box = detection["bounding_box"]
         start = (int(box["x1"]), int(box["y1"]))
         end = (int(box["x2"]), int(box["y2"]))
         color = (0, 0, 255) if detection["class_name"] == "pedestrian" else (0, 200, 0)
         cv2.rectangle(frame, start, end, color, 2)
+        center = movement_by_track.get((detection["class_name"], detection["track_id"]), {}).get("current_center")
+        if center:
+            center_point = (int(center["x"]), int(center["y"]))
+            cv2.circle(frame, center_point, 7, (255, 255, 0), -1)
+            movement = movement_by_track[(detection["class_name"], detection["track_id"])]
+            previous = movement.get("previous_center")
+            if previous:
+                cv2.arrowedLine(
+                    frame,
+                    (int(previous["x"]), int(previous["y"])),
+                    center_point,
+                    (255, 255, 0),
+                    3,
+                    tipLength=0.25,
+                )
         label = f"{detection['class_name']} {detection['confidence']:.2f}"
         if detection["track_id"] is not None:
             label += f" id={detection['track_id']}"
@@ -77,6 +165,37 @@ def main() -> int:
         return 2
     if args.max_frames is not None and args.max_frames < 1:
         print("ERROR: --max-frames must be at least 1", file=sys.stderr)
+        return 2
+    if args.trail_points < 1:
+        print("ERROR: --trail-points must be at least 1", file=sys.stderr)
+        return 2
+    if not 0 < args.smoothing_alpha <= 1:
+        print("ERROR: --smoothing-alpha must be greater than 0 and at most 1", file=sys.stderr)
+        return 2
+    try:
+        risk_thresholds = RiskThresholds(
+            prediction_horizon_seconds=args.prediction_horizon,
+            conflict_distance_pixels=args.conflict_distance,
+        )
+    except ValueError as error:
+        print(f"ERROR: invalid interaction-analysis configuration: {error}", file=sys.stderr)
+        return 2
+    try:
+        near_miss_config = NearMissConfig(
+            event_gap_tolerance_seconds=args.event_gap_tolerance
+        )
+    except ValueError as error:
+        print(f"ERROR: invalid near-miss configuration: {error}", file=sys.stderr)
+        return 2
+    try:
+        hotspot_config = HotspotConfig(
+            rows=args.hotspot_rows,
+            columns=args.hotspot_columns,
+            medium_event_count=args.hotspot_medium_events,
+            high_event_count=args.hotspot_high_events,
+        )
+    except ValueError as error:
+        print(f"ERROR: invalid hotspot configuration: {error}", file=sys.stderr)
         return 2
 
     capture = cv2.VideoCapture(str(args.video))
@@ -126,6 +245,14 @@ def main() -> int:
 
         box_violations = []
         all_frames: list[dict[str, Any]] = []
+        movement_by_frame: dict[int, list[dict[str, Any]]] = {}
+        interaction_by_frame: dict[int, list[dict[str, Any]]] = {}
+        trajectory_analyzer = TrajectoryAnalyzer(
+            max_history_points=args.trail_points,
+            smoothing_alpha=args.smoothing_alpha,
+        )
+        near_miss_detector = NearMissEventDetector(near_miss_config)
+        hotspot_analyzer = HotspotAnalyzer(width, height, hotspot_config)
 
         def annotate(frame_index: int, frame: Any, detections: list[dict[str, Any]]) -> None:
             for detection in detections:
@@ -138,7 +265,46 @@ def main() -> int:
                 ):
                     box_violations.append((frame_index, detection))
             all_frames.append({"frame_index": frame_index, "detections": detections})
-            writer.write(draw_detections(frame.copy(), detections))
+            movements = trajectory_analyzer.update_frame(frame_index, detections, fps)
+            movement_by_frame[frame_index] = movements
+            interactions = analyze_frame(movements, risk_thresholds)
+            interaction_by_frame[frame_index] = interactions
+            for interaction in interactions:
+                update = near_miss_detector.process_interaction(interaction)
+                if update.action == "created":
+                    print(
+                        f"Near-miss candidate created event={update.event.event_id} "
+                        f"pedestrian={update.event.pedestrian_track_id} "
+                        f"vehicle={update.event.vehicle_track_id} "
+                        f"timestamp={update.event.last_observed_timestamp:.3f} "
+                        f"min_time_to_conflict={update.event.minimum_estimated_time_to_conflict:.3f}"
+                    )
+                elif update.action == "updated":
+                    print(
+                        f"Near-miss candidate updated event={update.event.event_id} "
+                        f"observations={update.event.observation_count} "
+                        f"timestamp={update.event.last_observed_timestamp:.3f} "
+                        f"min_time_to_conflict={update.event.minimum_estimated_time_to_conflict:.3f}"
+                    )
+                for closed in update.closed_events:
+                    print(
+                        f"Near-miss candidate closed event={closed.event_id} "
+                        f"duration={closed.duration_seconds:.3f}s"
+                    )
+            observed_events = (
+                near_miss_detector.get_completed_events()
+                + near_miss_detector.get_active_events()
+            )
+            hotspot_snapshot = hotspot_analyzer.analyze(observed_events)
+            writer.write(
+                draw_detections(
+                    frame.copy(),
+                    detections,
+                    movements,
+                    trajectory_analyzer,
+                    hotspot_snapshot,
+                )
+            )
 
         result = process_video(
             args.video,
@@ -200,6 +366,67 @@ def main() -> int:
         gaps = [later - earlier for earlier, later in zip(frames, frames[1:]) if later - earlier > args.sample_every]
         if gaps:
             print(f"Track {track_id} reappeared after frame gaps: {gaps[:10]}")
+    trajectory_examples: dict[tuple[str, int], dict[str, Any]] = {}
+    for movements in movement_by_frame.values():
+        for movement in movements:
+            if movement["velocity_pixels_per_second"] is not None:
+                trajectory_examples[(movement["class_name"], movement["track_id"])] = movement
+    print(f"Trajectories with movement observations: {len(trajectory_examples)}")
+    for key, movement in sorted(trajectory_examples.items()):
+        print(
+            f"Trajectory {key}: direction={movement['direction']} "
+            f"displacement_px={movement['pixel_displacement']:.2f} "
+            f"raw_velocity_px_per_sec={movement['velocity_pixels_per_second']:.2f} "
+            f"smoothed_velocity_px_per_sec={movement['smoothed_velocity_pixels_per_second']:.2f} "
+            f"elapsed_sec={movement['elapsed_seconds']:.3f}"
+        )
+    latest_interactions: dict[tuple[int, int], dict[str, Any]] = {}
+    for interactions in interaction_by_frame.values():
+        for interaction in interactions:
+            latest_interactions[
+                (interaction["pedestrian_track_id"], interaction["vehicle_track_id"])
+            ] = interaction
+    print(f"Pedestrian-vehicle interaction pairs: {len(latest_interactions)}")
+    for interaction in sorted(
+        latest_interactions.values(),
+        key=lambda item: (item["pedestrian_track_id"], item["vehicle_track_id"]),
+    ):
+        print(
+            f"Interaction pedestrian={interaction['pedestrian_track_id']} "
+            f"vehicle={interaction['vehicle_track_id']} "
+            f"status={interaction['interaction_status']} "
+            f"conflict={interaction['trajectory_conflict']} "
+            f"time_to_conflict={interaction['estimated_time_to_conflict']} "
+            f"risk={interaction['risk_level']}"
+        )
+    completed_events = near_miss_detector.finalize()
+    for event in completed_events:
+        print(
+            f"Near-miss candidate finalized event={event.event_id} "
+            f"status={event.event_status} observations={event.observation_count} "
+            f"duration={event.duration_seconds:.3f}s"
+        )
+    event_summary = near_miss_detector.summary()
+    print(
+        f"Near-miss candidate summary: total={event_summary['total_events']} "
+        f"active={event_summary['active_events']} "
+        f"closed={event_summary['closed_events']} "
+        f"by_vehicle_class={event_summary['events_by_vehicle_class']} "
+        f"by_risk={event_summary['events_by_risk_level']}"
+    )
+    hotspot_summary = hotspot_analyzer.analyze(near_miss_detector.get_completed_events())
+    print(
+        f"Hotspot summary: total_events={hotspot_summary['total_events']} "
+        f"highest_risk_zones={hotspot_summary['highest_risk_zones']} "
+        f"zones_without_events={hotspot_summary['zones_without_events']}"
+    )
+    for zone in hotspot_summary["ranking"]:
+        print(
+            f"Hotspot {zone['zone_id']} events={zone['event_count']} "
+            f"severity={zone['severity']} "
+            f"pedestrians={zone['pedestrian_track_count']} "
+            f"vehicles={zone['vehicle_track_count']}"
+        )
     for frame in result["frames"]:
         for detection in frame["detections"]:
             print(
