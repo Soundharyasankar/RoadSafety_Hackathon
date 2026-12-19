@@ -18,14 +18,11 @@ import cv2
 # the service as a package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.detection.vehicle_detection import DetectionModelError, VehiclePedestrianDetector
-from app.interaction_analysis import RiskThresholds, analyze_frame
-from app.hotspot_analytics import HotspotAnalyzer, HotspotConfig
-from app.movement_analysis import TrajectoryAnalyzer
-from app.near_miss_detection import NearMissConfig, NearMissEventDetector
-from app.report_generation import build_report, write_reports
-from app.video_processing import VideoProcessingError, process_video
-from app.warning_system import WarningAlert, WarningConfig, WarningManager
+from app.analysis_pipeline import run_analysis
+from app.hotspot_analytics import HotspotConfig
+from app.interaction_analysis import RiskThresholds
+from app.near_miss_detection import NearMissConfig
+from app.warning_system import WarningConfig
 
 
 def parse_args() -> argparse.Namespace:
@@ -38,7 +35,7 @@ def parse_args() -> argparse.Namespace:
         "--output",
         type=Path,
         default=None,
-        help="Annotated MP4 output path (default: <video-stem>-annotated.mp4)",
+        help="Annotated MP4 output path (default: <video-directory>\\reports\\<video-stem>-annotated.mp4)",
     )
     parser.add_argument("--trail-points", type=int, default=30, help="Recent center points to draw per track")
     parser.add_argument(
@@ -229,199 +226,82 @@ def main() -> int:
         print("ERROR: --smoothing-alpha must be greater than 0 and at most 1", file=sys.stderr)
         return 2
     try:
-        risk_thresholds = RiskThresholds(
+        RiskThresholds(
             prediction_horizon_seconds=args.prediction_horizon,
             conflict_distance_pixels=args.conflict_distance,
         )
-    except ValueError as error:
-        print(f"ERROR: invalid interaction-analysis configuration: {error}", file=sys.stderr)
-        return 2
-    try:
-        near_miss_config = NearMissConfig(
-            event_gap_tolerance_seconds=args.event_gap_tolerance
-        )
-    except ValueError as error:
-        print(f"ERROR: invalid near-miss configuration: {error}", file=sys.stderr)
-        return 2
-    try:
-        hotspot_config = HotspotConfig(
+        NearMissConfig(event_gap_tolerance_seconds=args.event_gap_tolerance)
+        HotspotConfig(
             rows=args.hotspot_rows,
             columns=args.hotspot_columns,
             medium_event_count=args.hotspot_medium_events,
             high_event_count=args.hotspot_high_events,
         )
-    except ValueError as error:
-        print(f"ERROR: invalid hotspot configuration: {error}", file=sys.stderr)
-        return 2
-    try:
-        warning_config = WarningConfig(
+        WarningConfig(
             resolution_timeout_seconds=args.alert_resolution_timeout,
             cooldown_seconds=args.alert_cooldown,
         )
     except ValueError as error:
-        print(f"ERROR: invalid warning configuration: {error}", file=sys.stderr)
+        print(f"ERROR: invalid pipeline configuration: {error}", file=sys.stderr)
         return 2
-
-    capture = cv2.VideoCapture(str(args.video))
-    if not capture.isOpened():
-        capture.release()
-        print(f"ERROR: unable to open video: {args.video}", file=sys.stderr)
-        return 1
-    width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
-    height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    fps = capture.get(cv2.CAP_PROP_FPS)
-    total_frames = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
-    capture.release()
-    if width < 1 or height < 1 or fps <= 0:
-        print("ERROR: video metadata is invalid", file=sys.stderr)
-        return 1
-    output_path = args.output or args.video.with_name(f"{args.video.stem}-annotated.mp4")
-    writer = cv2.VideoWriter(
-        str(output_path),
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps,
-        (width, height),
-    )
-    if not writer.isOpened():
-        writer.release()
-        print(f"ERROR: unable to create annotated output: {output_path}", file=sys.stderr)
-        return 1
-
     model_path = args.model or (Path(os.environ["MODEL_PATH"]) if os.getenv("MODEL_PATH") else None)
-    if model_path:
-        print(f"Configured model: {model_path} (exists={model_path.is_file()})")
-        if not model_path.is_file():
-            print("ERROR: configured model weights do not exist", file=sys.stderr)
-            return 2
-    else:
-        print("No MODEL_PATH supplied; Ultralytics will load/download yolo11n.pt.")
+    if model_path and not model_path.is_file():
+        print("ERROR: configured model weights do not exist", file=sys.stderr)
+        return 2
+    output_directory = args.report_output_dir or args.video.parent / "reports"
+    output_path = args.output
 
-    try:
-        import torch
-
-        print(f"PyTorch device: {'CUDA available' if torch.cuda.is_available() else 'CPU'}")
-    except ImportError:
-        print("PyTorch device status unavailable before model load.")
-
-    try:
-        detector = VehiclePedestrianDetector(model_path=str(model_path) if model_path else None)
-        print(f"Loaded YOLO model: {getattr(detector.model, 'model_name', type(detector.model).__name__)}")
-
-        box_violations = []
-        all_frames: list[dict[str, Any]] = []
-        movement_by_frame: dict[int, list[dict[str, Any]]] = {}
-        interaction_by_frame: dict[int, list[dict[str, Any]]] = {}
-        trajectory_analyzer = TrajectoryAnalyzer(
-            max_history_points=args.trail_points,
-            smoothing_alpha=args.smoothing_alpha,
-        )
-        near_miss_detector = NearMissEventDetector(near_miss_config)
-        hotspot_analyzer = HotspotAnalyzer(width, height, hotspot_config)
-        warning_manager = WarningManager(warning_config)
-        last_frame_timestamp: float | None = None
-
-        def annotate(frame_index: int, frame: Any, detections: list[dict[str, Any]]) -> None:
-            nonlocal last_frame_timestamp
-            for detection in detections:
-                box = detection["bounding_box"]
-                if not (
-                    0 <= box["x1"] <= box["x2"] <= width
-                    and 0 <= box["y1"] <= box["y2"] <= height
-                    and box["x2"] > box["x1"]
-                    and box["y2"] > box["y1"]
-                ):
-                    box_violations.append((frame_index, detection))
-            all_frames.append({"frame_index": frame_index, "detections": detections})
-            movements = trajectory_analyzer.update_frame(frame_index, detections, fps)
-            movement_by_frame[frame_index] = movements
-            interactions = analyze_frame(movements, risk_thresholds)
-            interaction_by_frame[frame_index] = interactions
-            frame_timestamp = frame_index / fps
-            last_frame_timestamp = frame_timestamp
-            warning_manager.advance_time(frame_timestamp)
-            for interaction in interactions:
-                warning_update = warning_manager.process_interaction(interaction)
-                if warning_update.action in {"created", "updated"}:
-                    print(
-                        f"Warning {warning_update.action} "
-                        f"alert={warning_update.alert.alert_id} "
-                        f"risk={warning_update.alert.risk_level} "
-                        f"pair=P{warning_update.alert.pedestrian_track_id}/"
-                        f"V{warning_update.alert.vehicle_track_id}"
-                    )
-                update = near_miss_detector.process_interaction(interaction)
-                if update.action == "created":
-                    print(
-                        f"Near-miss candidate created event={update.event.event_id} "
-                        f"pedestrian={update.event.pedestrian_track_id} "
-                        f"vehicle={update.event.vehicle_track_id} "
-                        f"timestamp={update.event.last_observed_timestamp:.3f} "
-                        f"min_time_to_conflict={update.event.minimum_estimated_time_to_conflict:.3f}"
-                    )
-                elif update.action == "updated":
-                    print(
-                        f"Near-miss candidate updated event={update.event.event_id} "
-                        f"observations={update.event.observation_count} "
-                        f"timestamp={update.event.last_observed_timestamp:.3f} "
-                        f"min_time_to_conflict={update.event.minimum_estimated_time_to_conflict:.3f}"
-                    )
-                for closed in update.closed_events:
-                    print(
-                        f"Near-miss candidate closed event={closed.event_id} "
-                        f"duration={closed.duration_seconds:.3f}s"
-                    )
-            observed_events = (
-                near_miss_detector.get_completed_events()
-                + near_miss_detector.get_active_events()
+    def report_event(kind: str, value: Any) -> None:
+        if kind == "warning":
+            alert = value.alert
+            print(
+                f"Warning {value.action} alert={alert.alert_id} "
+                f"risk={alert.risk_level} "
+                f"pair=P{alert.pedestrian_track_id}/V{alert.vehicle_track_id}"
             )
-            hotspot_snapshot = hotspot_analyzer.analyze(observed_events)
-            writer.write(
-                draw_detections(
-                    frame.copy(),
-                    detections,
-                    movements,
-                    trajectory_analyzer,
-                    hotspot_snapshot,
-                    warning_manager.get_active_alerts(),
-                )
+        elif kind == "near_miss":
+            event = value.event
+            print(
+                f"Near-miss candidate {value.action} event={event.event_id} "
+                f"pedestrian={event.pedestrian_track_id} "
+                f"vehicle={event.vehicle_track_id} "
+                f"timestamp={event.last_observed_timestamp:.3f}"
+            )
+        elif kind == "near_miss_closed":
+            print(
+                f"Near-miss candidate closed event={value.event_id} "
+                f"duration={value.duration_seconds:.3f}s"
             )
 
-        result = process_video(
+    try:
+        pipeline = run_analysis(
             args.video,
-            detector,
+            output_directory,
+            model_path=model_path,
             sample_every=args.sample_every,
             max_frames=args.max_frames,
-            frame_callback=annotate,
+            trail_points=args.trail_points,
+            smoothing_alpha=args.smoothing_alpha,
+            prediction_horizon=args.prediction_horizon,
+            conflict_distance=args.conflict_distance,
+            event_gap_tolerance=args.event_gap_tolerance,
+            hotspot_rows=args.hotspot_rows,
+            hotspot_columns=args.hotspot_columns,
+            hotspot_medium_events=args.hotspot_medium_events,
+            hotspot_high_events=args.hotspot_high_events,
+            alert_resolution_timeout=args.alert_resolution_timeout,
+            alert_cooldown=args.alert_cooldown,
+            annotated_output_path=output_path,
+            event_callback=report_event,
         )
-    except DetectionModelError as error:
-        writer.release()
-        print(f"ERROR: YOLO model or inference failed: {error}", file=sys.stderr)
+    except Exception as error:
+        print(f"ERROR: analysis failed: {error}", file=sys.stderr)
         return 1
-    except VideoProcessingError as error:
-        writer.release()
-        print(f"ERROR: video processing failed: {error}", file=sys.stderr)
-        return 1
-    finally:
-        writer.release()
 
-    confidence_by_class: dict[str, list[float]] = defaultdict(list)
-    track_frames: dict[int, list[int]] = defaultdict(list)
-    duplicate_candidates = []
-    for frame in all_frames:
-        frame_detections = frame["detections"]
-        for detection in frame_detections:
-            confidence_by_class[detection["class_name"]].append(detection["confidence"])
-            if detection["track_id"] is not None:
-                track_frames[detection["track_id"]].append(frame["frame_index"])
-        for index, first in enumerate(frame_detections):
-            for second in frame_detections[index + 1:]:
-                if first["class_name"] == second["class_name"]:
-                    overlap = intersection_over_union(first["bounding_box"], second["bounding_box"])
-                    if overlap >= 0.5:
-                        duplicate_candidates.append(
-                            (frame["frame_index"], first["track_id"], second["track_id"], overlap)
-                        )
-
+    result = pipeline.result
+    width, height = pipeline.video_dimensions
+    fps = pipeline.fps
+    total_frames = pipeline.total_frames
     print(f"Video dimensions: {width}x{height} ({'portrait' if height > width else 'landscape' if width > height else 'square'})")
     print(f"FPS: {fps:.3f}")
     print(f"Total frames: {total_frames}")
@@ -429,30 +309,31 @@ def main() -> int:
     print(f"Frames processed: {result['frames_processed']}")
     print(f"Frames sampled: {result['frames_sampled']}")
     print(f"Detections by class: {result['detections_by_class']}")
-    print(f"Annotated output: {output_path}")
-    print(f"Bounding-box violations: {len(box_violations)}")
-    for class_name, values in confidence_by_class.items():
+    print(f"Annotated output: {pipeline.annotated_video_path}")
+    print(f"Bounding-box violations: {len(pipeline.box_violations)}")
+    for class_name, values in pipeline.confidence_by_class.items():
         print(
             f"{class_name} confidence range: "
             f"{min(values):.3f}-{max(values):.3f}"
         )
     repeated_tracks = {
-        track_id: frames for track_id, frames in track_frames.items() if len(frames) > 1
+        track_id: frames
+        for track_id, frames in pipeline.track_frames.items()
+        if len(frames) > 1
     }
-    print(f"Unique track IDs: {len(track_frames)}")
+    print(f"Unique track IDs: {len(pipeline.track_frames)}")
     print(f"Repeated track IDs: {len(repeated_tracks)}")
-    print(f"High-overlap same-class pairs: {duplicate_candidates[:10]}")
+    print(f"High-overlap same-class pairs: {pipeline.duplicate_candidates[:10]}")
     for track_id, frames in sorted(repeated_tracks.items()):
-        gaps = [later - earlier for earlier, later in zip(frames, frames[1:]) if later - earlier > args.sample_every]
+        gaps = [
+            later - earlier
+            for earlier, later in zip(frames, frames[1:])
+            if later - earlier > args.sample_every
+        ]
         if gaps:
             print(f"Track {track_id} reappeared after frame gaps: {gaps[:10]}")
-    trajectory_examples: dict[tuple[str, int], dict[str, Any]] = {}
-    for movements in movement_by_frame.values():
-        for movement in movements:
-            if movement["velocity_pixels_per_second"] is not None:
-                trajectory_examples[(movement["class_name"], movement["track_id"])] = movement
-    print(f"Trajectories with movement observations: {len(trajectory_examples)}")
-    for key, movement in sorted(trajectory_examples.items()):
+    print(f"Trajectories with movement observations: {len(pipeline.trajectory_examples)}")
+    for key, movement in sorted(pipeline.trajectory_examples.items()):
         print(
             f"Trajectory {key}: direction={movement['direction']} "
             f"displacement_px={movement['pixel_displacement']:.2f} "
@@ -460,15 +341,9 @@ def main() -> int:
             f"smoothed_velocity_px_per_sec={movement['smoothed_velocity_pixels_per_second']:.2f} "
             f"elapsed_sec={movement['elapsed_seconds']:.3f}"
         )
-    latest_interactions: dict[tuple[int, int], dict[str, Any]] = {}
-    for interactions in interaction_by_frame.values():
-        for interaction in interactions:
-            latest_interactions[
-                (interaction["pedestrian_track_id"], interaction["vehicle_track_id"])
-            ] = interaction
-    print(f"Pedestrian-vehicle interaction pairs: {len(latest_interactions)}")
+    print(f"Pedestrian-vehicle interaction pairs: {len(pipeline.latest_interactions)}")
     for interaction in sorted(
-        latest_interactions.values(),
+        pipeline.latest_interactions.values(),
         key=lambda item: (item["pedestrian_track_id"], item["vehicle_track_id"]),
     ):
         print(
@@ -479,22 +354,15 @@ def main() -> int:
             f"time_to_conflict={interaction['estimated_time_to_conflict']} "
             f"risk={interaction['risk_level']}"
         )
-    completed_events = near_miss_detector.finalize()
-    for event in completed_events:
-        print(
-            f"Near-miss candidate finalized event={event.event_id} "
-            f"status={event.event_status} observations={event.observation_count} "
-            f"duration={event.duration_seconds:.3f}s"
-        )
-    event_summary = near_miss_detector.summary()
+    event_summary = pipeline.report["near_miss_candidate_events"]
+    for event in pipeline.candidate_events:
+        print(f"Near-miss candidate finalized event={event['event_id']} "
+              f"status={event['event_status']} observations={event['observation_count']} "
+              f"duration={event['duration_seconds']:.3f}s")
     print(
-        f"Near-miss candidate summary: total={event_summary['total_events']} "
-        f"active={event_summary['active_events']} "
-        f"closed={event_summary['closed_events']} "
-        f"by_vehicle_class={event_summary['events_by_vehicle_class']} "
-        f"by_risk={event_summary['events_by_risk_level']}"
+        f"Near-miss candidate summary: total={len(event_summary)}"
     )
-    hotspot_summary = hotspot_analyzer.analyze(near_miss_detector.get_completed_events())
+    hotspot_summary = pipeline.hotspot_summary
     print(
         f"Hotspot summary: total_events={hotspot_summary['total_events']} "
         f"highest_risk_zones={hotspot_summary['highest_risk_zones']} "
@@ -507,44 +375,17 @@ def main() -> int:
             f"pedestrians={zone['pedestrian_track_count']} "
             f"vehicles={zone['vehicle_track_count']}"
         )
-    warning_manager.finalize(last_frame_timestamp)
-    warning_summary = warning_manager.summary()
+    warning_summary = pipeline.warning_summary
     print(
         f"Warning summary: total={warning_summary['total_alerts']} "
         f"active={warning_summary['active_alerts']} "
         f"resolved={warning_summary['resolved_alerts']} "
         f"by_risk={warning_summary['alerts_by_risk_level']}"
     )
-    interaction_records = [
-        interaction
-        for frame_interactions in interaction_by_frame.values()
-        for interaction in frame_interactions
-    ]
-    report = build_report(
-        video_filename=args.video.name,
-        video_dimensions=(width, height),
-        fps=fps,
-        total_frames=total_frames,
-        processed_frames=result["frames_processed"],
-        video_duration_seconds=total_frames / fps,
-        detections_by_class=result["detections_by_class"],
-        detection_records=result["frames"],
-        interaction_records=interaction_records,
-        candidate_events=near_miss_detector.get_completed_events(),
-        hotspot_summary=hotspot_summary,
-        warning_summary=warning_summary,
-        processing_status="completed",
-    )
-    report_paths = write_reports(
-        report,
-        args.report_output_dir or args.video.parent / "reports",
-        args.video.stem,
-        source_path=args.video,
-    )
     print(
-        f"Reports: json={report_paths['json']} "
-        f"candidate_events_csv={report_paths['candidate_events_csv']} "
-        f"hotspots_csv={report_paths['hotspots_csv']}"
+        f"Reports: json={pipeline.report_paths['json']} "
+        f"candidate_events_csv={pipeline.report_paths['candidate_events_csv']} "
+        f"hotspots_csv={pipeline.report_paths['hotspots_csv']}"
     )
     for frame in result["frames"]:
         for detection in frame["detections"]:

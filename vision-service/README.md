@@ -44,6 +44,50 @@ The script uses the production `VehiclePedestrianDetector` and `process_video` i
 
 The annotated output includes class labels, confidence scores, and tracking IDs. The script also reports frame dimensions, portrait/landscape orientation, FPS, duration, box-bound violations, track gaps, and high-overlap same-class detections. The result source is `video-derived`, and detections alone are not collision prediction.
 
+## Stage 8 Milestones 1-2: analysis contract and reusable pipeline
+
+The reusable Stage 1-7 execution flow is implemented in
+`app/analysis_pipeline.py`. It accepts a local video path and an artifact output
+directory, then executes the existing stages in order:
+
+```text
+Detection and ByteTrack
+  -> movement analysis
+  -> interaction-risk analysis
+  -> near-miss candidate detection
+  -> camera hotspot analytics
+  -> warning management
+  -> JSON and CSV report generation
+```
+
+The function returns the existing stage outputs together with report paths and
+the annotated-video path. Each invocation creates fresh movement, interaction,
+near-miss, hotspot, and warning state. The input video is never used as an
+output path.
+
+The manual CLI continues to be the real-video smoke-test entry point and now
+calls this reusable pipeline. Its default artifacts are written to
+`<video-directory>\reports`; use `--output` for an explicit annotated-video
+path and `--report-output-dir` for a different artifact directory.
+
+`app/analysis_contract.py` defines the additive future job contract without
+adding endpoints yet. A job contains:
+
+- `analysis_id`
+- `status`: `queued`, `processing`, `completed`, or `failed`
+- original filename display metadata
+- UTC creation and optional completion timestamps
+- optional frame-based progress
+- compact video-derived image-space summary
+- safe artifact filenames for the JSON report, two CSV reports, and annotated
+  video when available
+- sanitized error code and message when processing fails
+
+The contract intentionally contains no internal filesystem paths. It also
+does not describe simulated risk values as video analysis. All Stage 3
+conflict times remain image-space heuristic estimates and are not physically
+calibrated real-world TTC.
+
 If no `MODEL_PATH` or `--model` is supplied, Ultralytics attempts to load `yolo11n.pt` and may download it on first use. A missing model, unavailable download, unsupported video, unreadable video, or inference error is reported and exits non-zero. The script reports whether CUDA is available but runs on CPU when it is not.
 
 ## Stage 2 movement analysis
