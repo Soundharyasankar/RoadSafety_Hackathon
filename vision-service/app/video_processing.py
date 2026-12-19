@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import cv2
 
@@ -18,6 +18,7 @@ def process_video(
     detector: VehiclePedestrianDetector,
     sample_every: int = 1,
     max_frames: int | None = None,
+    frame_callback: Callable[[int, Any, list[dict[str, Any]]], None] | None = None,
 ) -> dict[str, Any]:
     path = Path(video_path)
     capture = cv2.VideoCapture(str(path))
@@ -32,7 +33,10 @@ def process_video(
             if not read:
                 break
             if frame_index % max(1, sample_every) == 0:
-                frames.append({"frame_index": frame_index, "detections": detector.detect_frame(frame)})
+                detections = detector.detect_frame(frame)
+                frames.append({"frame_index": frame_index, "detections": detections})
+                if frame_callback is not None:
+                    frame_callback(frame_index, frame, detections)
             frame_index += 1
     except Exception as error:
         if isinstance(error, DetectionModelError):

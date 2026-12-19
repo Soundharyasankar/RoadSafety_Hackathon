@@ -34,6 +34,14 @@ You can provide explicit weights, sample fewer frames, or limit processing:
   --model .\models\yolo11n.pt --sample-every 5 --max-frames 300
 ```
 
-The script uses the production `VehiclePedestrianDetector` and `process_video` implementations. It prints processed-frame counts, per-class totals, confidence, bounding-box coordinates, and ByteTrack IDs. It does not create an annotated video; the current processor returns structured detection results only. The result source is `video-derived`, and detections alone are not collision prediction.
+The script uses the production `VehiclePedestrianDetector` and `process_video` implementations. It prints processed-frame counts, per-class totals, confidence, bounding-box coordinates, and ByteTrack IDs. To write an annotated MP4 without overwriting the input:
+
+```powershell
+.\.venv\Scripts\python.exe tests\manual_yolo_video_test.py `
+  .\sample-videos\night_pedestrian_crossing.mp4 `
+  --output .\sample-videos\night_pedestrian_crossing-annotated.mp4
+```
+
+The annotated output includes class labels, confidence scores, and tracking IDs. The script also reports frame dimensions, portrait/landscape orientation, FPS, duration, box-bound violations, track gaps, and high-overlap same-class detections. The result source is `video-derived`, and detections alone are not collision prediction.
 
 If no `MODEL_PATH` or `--model` is supplied, Ultralytics attempts to load `yolo11n.pt` and may download it on first use. A missing model, unavailable download, unsupported video, unreadable video, or inference error is reported and exits non-zero. The script reports whether CUDA is available but runs on CPU when it is not.
