@@ -8,6 +8,16 @@ import { API_BASE_URL } from './services/analysisApi.js';
 import { persistCompletedAnalysis } from './services/analysisStorage.js';
 import './styles.css';
 
+function getRiskRecommendation(risk) {
+  const recommendations = {
+    critical: 'Immediate attention required. Reduce speed and increase the distance to the pedestrian.',
+    high: 'High risk detected. Slow down and maintain a larger distance from the pedestrian.',
+    medium: 'Moderate risk detected. Continue cautiously and monitor the distance to the pedestrian.',
+    low: 'Low simulated risk under the current inputs. Continue monitoring the situation.'
+  };
+  return recommendations[risk] || 'Review the simulated inputs and continue with caution.';
+}
+
 function Simulation() {
   const [speed, setSpeed] = useState(36);
   const [distance, setDistance] = useState(10);
@@ -43,7 +53,23 @@ function Simulation() {
       <label>Distance to pedestrian (m)<input type="number" value={distance} onChange={event => setDistance(event.target.value)} /></label>
       <button type="button" onClick={run}>Calculate simulated risk</button>
       {error && <p className="error" role="alert">{error}</p>}
-      {result && <pre>{JSON.stringify(result, null, 2)}</pre>}
+      {result && <div className="simulation-result" role="status" aria-live="polite">
+        <div className={`risk-result risk-result-${result.risk || 'unknown'}`}>
+          <span className="result-label">Simulated risk level</span>
+          <strong>{result.risk ? result.risk.toUpperCase() : 'UNAVAILABLE'}</strong>
+        </div>
+        <div className="simulation-details">
+          <div className="simulation-detail"><span>Vehicle speed</span><strong>{Number(speed)} km/h</strong></div>
+          <div className="simulation-detail"><span>Distance to pedestrian</span><strong>{Number(distance)} m</strong></div>
+          <div className="simulation-detail"><span>Vehicle speed</span><strong>{result.speedMps} m/s</strong></div>
+          <div className="simulation-detail"><span>Time to collision</span><strong>{Number.isFinite(result.ttcSeconds) ? `${result.ttcSeconds} s` : 'No immediate conflict'}</strong></div>
+        </div>
+        <div className="simulation-recommendation">
+          <span className="result-label">Recommendation</span>
+          <p>{getRiskRecommendation(result.risk)}</p>
+        </div>
+        <p className="simulation-source">Source: {result.source || 'simulated'} · This is a simulation, not a sensor reading.</p>
+      </div>}
     </div>
     <VideoAnalysisPanel onCompleted={saveCompletedAnalysis} />
   </section>;
