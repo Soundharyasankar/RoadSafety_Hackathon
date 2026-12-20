@@ -85,4 +85,6 @@ See [datasets/sources.md](datasets/sources.md) for attribution and licensing che
 
 ## Contributors
 
-Road Safety Innovation Challenge team. Add named contributors and submission documents under `docs/` when confirmed; do not fabricate results.
+Road Safety Innovation Challenge team. 
+Soundharya S
+Nuhaseereen N
